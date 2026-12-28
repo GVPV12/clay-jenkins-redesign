@@ -50,7 +50,9 @@ export function Hero() {
           sizes="(max-width: 767px) 55vw, 25vw"
           preload
           fetchPriority="high"
-          quality={80}
+          // 60 (was 80): a smaller LCP download on phones, no visible difference
+          // at this size on a dark ground (Lighthouse mobile, LCP work).
+          quality={60}
         />
       </div>
 
