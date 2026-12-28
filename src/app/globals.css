@@ -351,6 +351,81 @@
 }
 
 /* ------------------------------------------------------------------
+   Loader: logo mark over a heat halo, real progress, 1.5s hard cap.
+   The CSS animation enforces the cap even if JavaScript never runs.
+   ------------------------------------------------------------------ */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--s4);
+  background: var(--ink);
+  animation: loader-out 300ms var(--ease-out) 1200ms forwards;
+}
+.loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 300ms var(--ease-out),
+    visibility 0s linear 300ms;
+}
+.no-loader .loader {
+  display: none;
+}
+.loader.is-held {
+  animation: none; /* test-only ?hold-loader */
+}
+.no-loader .loader.is-held {
+  display: grid;
+}
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.loader__mark {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: grid;
+  place-items: center;
+}
+.loader__halo {
+  position: absolute;
+  inset: 0;
+}
+.loader__logo {
+  position: relative;
+  width: 136px;
+  height: auto;
+}
+.loader__pct {
+  margin: 0;
+  font-family: var(--font-bodoni), Georgia, serif;
+  font-weight: 500;
+  font-variation-settings: "opsz" 30;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 28px;
+  color: var(--bone);
+  min-width: 4ch;
+  text-align: center;
+}
+
+/* StaggeredMenu: its fixed full-screen wrapper must never catch clicks;
+   only the panel does (and only while open, via inert when closed). */
+.sm-scope {
+  pointer-events: none;
+}
+.menu-footnote {
+  margin: 0;
+  color: var(--mute);
+}
+
+/* ------------------------------------------------------------------
    Hero
    Phone first: one column, statue between the who-line and the trust line.
    Desktop: "since" and "1948" split by a 27vw gap that holds the statue.
@@ -622,7 +697,12 @@
   left: 8px;
 }
 section[id] {
-  scroll-margin-top: 72px;
+  scroll-margin-top: 72px; /* phone header height */
+}
+@media (min-width: 768px) {
+  section[id] {
+    scroll-margin-top: 88px; /* desktop header height */
+  }
 }
 
 /* ------------------------------------------------------------------

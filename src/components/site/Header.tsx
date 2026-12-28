@@ -35,7 +35,7 @@ export function Header({ menuOpen, onMenuToggle, menuButtonRef }: Props) {
           className="menu-btn"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
-          aria-controls="site-menu"
+          aria-controls="staggered-menu-panel"
           onClick={onMenuToggle}
         >
           <span className="menu-btn__box" aria-hidden="true">

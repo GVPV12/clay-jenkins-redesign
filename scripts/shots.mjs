@@ -131,7 +131,95 @@ async function heroAt(sizeKey, label, percents) {
   await ctx.close();
 }
 
-if (set === "laptop") {
+// Loader: a fresh session (no "seen" flag), captured during and after the 1.5s cap.
+async function loaderSet(sizeKey, label) {
+  const { width, height, ...rest } = sizes[sizeKey];
+  const ctx = await browser.newContext({ viewport: { width, height }, ...rest });
+  const page = await ctx.newPage();
+  page.on("pageerror", (e) => errors.push(`[loader ${sizeKey}] ${e.message}`));
+  const t0 = Date.now();
+  await page.goto(base, { waitUntil: "commit" });
+  for (const ms of [250, 900, 1700]) {
+    await page.waitForTimeout(Math.max(0, ms - (Date.now() - t0)));
+    const state = await page.evaluate(() => {
+      const el = document.querySelector(".loader");
+      if (!el) return "removed";
+      const cs = getComputedStyle(el);
+      return `opacity ${cs.opacity}, visibility ${cs.visibility}, text "${el.textContent?.trim()}"`;
+    });
+    console.log(`[loader ${label}] ${ms}ms: ${state}`);
+    await page.screenshot({ path: `${outDir}/${label}-loader-${ms}ms.png` });
+  }
+  await ctx.close();
+}
+
+// Menu: open, check a11y behaviour, screenshot, Escape, check focus return.
+async function menuSet(sizeKey, label) {
+  const { ctx, page } = await open(sizeKey);
+  const btn = page.locator(".menu-btn");
+  await btn.click();
+  await page.waitForTimeout(1300);
+  const opened = await page.evaluate(() => ({
+    expanded: document.querySelector(".menu-btn")?.getAttribute("aria-expanded"),
+    scrollLocked: document.documentElement.style.overflow,
+    focus: document.activeElement?.textContent?.trim().slice(0, 30),
+  }));
+  console.log(`[menu ${label}] open:`, JSON.stringify(opened));
+  await page.screenshot({ path: `${outDir}/${label}-menu-open.png` });
+  // Tab past the end must wrap inside the menu.
+  for (let i = 0; i < 9; i++) await page.keyboard.press("Tab");
+  const trapped = await page.evaluate(() => {
+    const a = document.activeElement;
+    return !!(a && (a.closest("#staggered-menu-panel") || a.classList.contains("menu-btn")));
+  });
+  console.log(`[menu ${label}] focus stays inside after 9 Tabs: ${trapped}`);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(600);
+  const closed = await page.evaluate(() => ({
+    expanded: document.querySelector(".menu-btn")?.getAttribute("aria-expanded"),
+    scrollLocked: document.documentElement.style.overflow,
+    focusOnButton: document.activeElement?.classList.contains("menu-btn"),
+  }));
+  console.log(`[menu ${label}] after Escape:`, JSON.stringify(closed));
+  // A link must close the menu and reach its section.
+  await btn.click();
+  await page.waitForTimeout(1300);
+  await page.locator("#staggered-menu-panel a", { hasText: "Results" }).click();
+  await page.waitForTimeout(1800);
+  const jumped = await page.evaluate(() => ({
+    expanded: document.querySelector(".menu-btn")?.getAttribute("aria-expanded"),
+    resultsTop: Math.round(document.querySelector("#results").getBoundingClientRect().top),
+  }));
+  console.log(`[menu ${label}] after clicking Results:`, JSON.stringify(jumped));
+  await ctx.close();
+}
+
+// Halo check: hold the loader on screen, report WebGL support, screenshot.
+async function haloSet(sizeKey, label) {
+  const { width, height, ...rest } = sizes[sizeKey];
+  const ctx = await browser.newContext({ viewport: { width, height }, ...rest });
+  const page = await ctx.newPage();
+  page.on("console", (m) => m.type() === "error" && errors.push(`[halo ${sizeKey}] ${m.text()}`));
+  await page.goto(`${base}/?hold-loader`, { waitUntil: "networkidle" });
+  await page.waitForTimeout(2500);
+  const info = await page.evaluate(() => ({
+    webgl2: !!document.createElement("canvas").getContext("webgl2"),
+    canvases: document.querySelectorAll(".loader canvas").length,
+  }));
+  console.log(`[halo ${label}]`, JSON.stringify(info));
+  await page.locator(".loader__mark").screenshot({ path: `${outDir}/${label}-halo.png` });
+  await ctx.close();
+}
+
+if (set === "loader") {
+  await loaderSet("phone", "phone");
+  await loaderSet("desktop", "desktop");
+  await haloSet("phone", "phone");
+  await haloSet("desktop", "desktop");
+} else if (set === "menu") {
+  await menuSet("phone", "phone");
+  await menuSet("desktop", "desktop");
+} else if (set === "laptop") {
   for (const k of ["laptop1280x720", "laptop1280x800", "laptop1366x768", "laptop1536x864"]) {
     await heroAt(k, k.replace("laptop", "laptop-"), [0, 50]);
   }

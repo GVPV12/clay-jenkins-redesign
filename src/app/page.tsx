@@ -1,5 +1,6 @@
 import { firm, sentences } from "@/content/site";
 import { Hero } from "@/components/site/Hero";
+import { Loader } from "@/components/site/Loader";
 import { NoWinNoFee } from "@/components/site/NoWinNoFee";
 import { People } from "@/components/site/People";
 import { PracticeAreas } from "@/components/site/PracticeAreas";
@@ -36,6 +37,7 @@ export default function Home() {
         </section>
       </main>
       <SmoothScroll />
+      <Loader />
     </>
   );
 }

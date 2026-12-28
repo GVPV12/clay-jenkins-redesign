@@ -35,7 +35,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${bodoni.variable} ${instrument.variable}`}>
+    <html lang="en" className={`${bodoni.variable} ${instrument.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Loader runs once per session: hide it before first paint on repeat views. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(sessionStorage.getItem('cj-loader-seen')==='1')document.documentElement.classList.add('no-loader')}catch(e){}",
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );
