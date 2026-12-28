@@ -1273,6 +1273,18 @@ section[id] {
   font-size: var(--t-lead);
   line-height: 1.5;
 }
+/* A fairly hard shadow (small offset, little blur) so 1948 and its sentence
+   stand off the hourglass light. Text only; no soft box shadows. */
+.ppl__year {
+  text-shadow:
+    0 0.012em 0 rgb(10 10 10 / 0.9),
+    0 0.025em 0.03em rgb(10 10 10 / 0.75);
+}
+.ppl__founding {
+  text-shadow:
+    0 1px 0 rgb(10 10 10 / 0.95),
+    0 2px 3px rgb(10 10 10 / 0.85);
+}
 @media (min-width: 900px) {
   .ppl__year {
     font-size: min(24vw, 340px);
@@ -1784,6 +1796,69 @@ section[id] {
 @media (min-width: 768px) {
   .callbar {
     display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Phones: centre everything (Grecia), except the titles "What happened to
+   you?" and "Who you will work with", which stay left. Inputs keep their text
+   left-aligned so names and emails are easy to check while typing.
+   ------------------------------------------------------------------ */
+@media (max-width: 767px) {
+  .pa__lead,
+  .ppl__lawyer-link,
+  .ppl__reach,
+  .ppl__two-text,
+  .ppl__since-inner,
+  .ppl__founding,
+  .nwf__text,
+  .ct__head,
+  .ct__intro,
+  .cf__row,
+  .cf__done,
+  .ct__reach,
+  .ft {
+    text-align: center;
+  }
+  /* Practice areas: each row centred, arrow after the name. */
+  .pa__link {
+    justify-content: center;
+    gap: var(--s3);
+    text-align: center;
+  }
+  .ppl__lawyer-link,
+  .ppl__reach,
+  .ct__reach,
+  .ft {
+    justify-items: center;
+  }
+  .ppl__reach-phone,
+  .ct__phone {
+    justify-self: center;
+  }
+  .ppl__founding,
+  .pa__lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  /* The scroll-highlight and BlurText/TrueFocus headings are flex rows. */
+  .ppl__two-text p {
+    text-align: center;
+  }
+  .nwf__title > span,
+  .ct__title .blur-text {
+    justify-content: center;
+  }
+  .ct__title {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cf input,
+  .cf textarea {
+    text-align: left;
+  }
+  .ft__links {
+    justify-content: center;
   }
 }
 
