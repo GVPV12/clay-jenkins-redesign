@@ -40,8 +40,15 @@ export function Hero() {
         <picture>
           <source
             media="(max-width: 767px)"
+            srcSet="/hero/lady-justice-mobile-384.avif 384w"
+            sizes="55vw"
+            type="image/avif"
+          />
+          <source
+            media="(max-width: 767px)"
             srcSet="/hero/lady-justice-mobile-384.webp 384w"
             sizes="55vw"
+            type="image/webp"
           />
           <img
             data-speed="25"
