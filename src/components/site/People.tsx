@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { firm, lawyers, sentences } from "@/content/site";
+import ScrollTextHighlight from "@/components/originkit/ui/scroll-text-highlight";
 import { HourglassBg, RibbonGlowBg } from "./Shaders";
 
 // Team photo (the firm's current hero image), the two named lawyers, then the
@@ -51,7 +52,25 @@ export function People() {
 
       <div className="ppl__two" data-fx="ribbon-glow">
         <RibbonGlowBg />
-        <p className="ppl__two-text wrap">{sentences.twoLawyers}</p>
+        {/* Scrubbed, by word, dim #4A443A to --bone (brief). */}
+        <div className="ppl__two-text wrap">
+          <ScrollTextHighlight
+            text={sentences.twoLawyers}
+            splitBy="words"
+            scrub
+            dimColor="#4A443A"
+            highlightColor="#F4EFE6"
+            scrollStart="top 80%"
+            scrollEnd="bottom 45%"
+            font={{
+              fontFamily: "var(--font-bodoni), Georgia, serif",
+              fontWeight: 500,
+              fontVariationSettings: '"opsz" 30',
+              fontSize: "inherit",
+              lineHeight: "inherit",
+            }}
+          />
+        </div>
       </div>
 
       <div className="ppl__since" data-fx="hourglass">

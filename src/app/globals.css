@@ -1440,16 +1440,232 @@ section[id] {
   color: var(--ink);
 }
 
-/* Temporary: holds #contact until the contact section is built. */
-.contact-temp {
-  padding: var(--s8) 0;
+/* ------------------------------------------------------------------
+   Contact + footer: arches crown the section, the form sits in the dark
+   ------------------------------------------------------------------ */
+.ct {
+  position: relative;
+  overflow: hidden;
   border-top: 1px solid var(--line);
 }
-.contact-temp__title {
+.ct__crown {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: min(70svh, 640px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+  background: radial-gradient(70% 90% at 50% 0%, rgb(107 74 5 / 0.35), transparent 70%); /* CSS fallback */
+}
+.ct__inner {
+  position: relative;
+  z-index: 1;
+  padding-top: min(38svh, 360px);
+}
+.ct__title {
   font-size: var(--t-h2);
+  line-height: 1.04;
+  margin: 0;
+  max-width: 15em;
+  text-wrap: balance;
+}
+.ct__intro {
+  margin: var(--s4) 0 0;
+  color: var(--mute);
+  font-size: var(--t-lead);
+}
+.ct__grid {
+  display: grid;
+  gap: var(--s6);
+  margin-top: var(--s6);
+}
+.cf {
+  display: grid;
+  gap: var(--s5);
+}
+.cf__row {
+  display: grid;
+  gap: var(--s2);
+}
+.cf label {
+  font-weight: 600;
+  color: var(--bone);
+}
+.cf input,
+.cf textarea {
+  font: inherit;
+  font-size: 17px;
+  color: var(--bone);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgb(244 239 230 / 0.4);
+  border-radius: 0;
+  padding: var(--s2) 0 var(--s3);
+  min-height: 48px;
+  transition: border-color var(--ui) var(--ease-out);
+}
+.cf textarea {
+  resize: vertical;
+}
+.cf input:focus,
+.cf textarea:focus {
+  outline: none;
+  border-bottom-color: var(--gold);
+  box-shadow: 0 1px 0 0 var(--gold);
+}
+.cf [aria-invalid="true"] {
+  border-bottom-color: #e2a23b;
+}
+.cf__err {
+  margin: 0;
+  color: #f0c46a;
+  font-size: 16px;
+}
+.cf__send {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+.cf__send::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 243 209 / 0.6) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .cf__send:hover::after {
+    transform: translateX(120%);
+    transition: transform 700ms var(--ease-out);
+  }
+}
+.cf__send:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+.cf__done {
+  margin: 0;
+  font-family: var(--font-bodoni), Georgia, serif;
+  font-variation-settings: "opsz" 30;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.3;
+}
+.cf--done {
+  align-content: start;
+}
+.ct__reach {
+  display: grid;
+  gap: var(--s2);
+  align-content: start;
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+.ct__phone {
+  font-family: var(--font-bodoni), Georgia, serif;
+  font-weight: 500;
+  font-variation-settings: "opsz" 30;
+  font-size: clamp(40px, 4.4vw, 68px);
   line-height: 1.05;
-  margin: 0 0 var(--s5);
-  max-width: 14em;
+  justify-self: start;
+}
+.ct__phone:hover {
+  color: var(--gold);
+}
+.ct__line {
+  margin: 0;
+}
+.ct__addr,
+.ct__es {
+  margin: 0;
+  font-style: normal;
+  color: var(--mute);
+}
+.ft {
+  margin-top: var(--s7);
+  padding: var(--s5) 0 calc(var(--s7) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: var(--s4);
+  align-items: center;
+}
+.ft__logo {
+  height: 32px;
+  width: auto;
+}
+.ft__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s4);
+}
+.ft__links a {
+  display: inline-block;
+  padding: var(--s3) 0;
+  color: var(--mute);
+}
+.ft__links a:hover {
+  color: var(--bone);
+}
+.ft__copy {
+  margin: 0;
+  color: var(--mute);
+  font-size: 16px;
+}
+@media (min-width: 900px) {
+  .ct__grid {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--s7);
+  }
+  .cf__send {
+    width: auto;
+    justify-self: start;
+    min-width: 220px;
+  }
+  .ct__reach {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    padding: 0 0 0 var(--s6);
+  }
+  .ft {
+    grid-template-columns: auto 1fr auto;
+    gap: var(--s6);
+    padding-bottom: var(--s5);
+  }
+  .ft__links {
+    justify-content: center;
+  }
+}
+
+/* Phones: a slim call bar after the hero, hidden at the form. Desktop keeps
+   the phone number in the header instead. */
+.callbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--s2);
+  padding: var(--s2) var(--gutter) calc(var(--s2) + env(safe-area-inset-bottom));
+  background: var(--ink);
+  border-top: 1px solid var(--line);
+  transform: translateY(110%);
+  transition: transform 250ms var(--ease-out);
+}
+.callbar .btn {
+  min-height: 48px;
+  padding: 0 var(--s3);
+}
+.callbar[data-show] {
+  transform: translateY(0);
+}
+@media (min-width: 768px) {
+  .callbar {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

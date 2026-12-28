@@ -7,6 +7,25 @@ import { ShaderSlot } from "./ShaderSlot";
 // OriginKit sources (src/components/originkit), modified for this one site.
 const RibbonGlow = dynamic(() => import("@/components/originkit/ui/ribbon-glow"), { ssr: false });
 const Hourglass = dynamic(() => import("@/components/originkit/ui/glowing-hourglass-shaped"), { ssr: false });
+const PredictiveArc = dynamic(() => import("@/components/originkit/ui/predictive-arc-04"), { ssr: false });
+
+// Crowning the contact section. Brief: background #0A0A0A, baseColor #2A1C02,
+// accentColor #ECAC0A, highlight #FFF3D1, speed 30.
+export function ArcBg() {
+  const reduce = useReducedMotion();
+  return (
+    <ShaderSlot className="fx-layer fx-arc">
+      <PredictiveArc
+        background="#0A0A0A"
+        baseColor="#2A1C02"
+        accentColor="#ECAC0A"
+        highlight="#FFF3D1"
+        speed={reduce ? 0 : 30}
+        style={{ minWidth: 0, minHeight: 0, width: "100%", height: "100%" }}
+      />
+    </ShaderSlot>
+  );
+}
 
 function useReducedMotion() {
   const [reduce, setReduce] = useState(false);

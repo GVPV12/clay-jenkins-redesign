@@ -239,7 +239,39 @@ async function carouselSet(sizeKey, label) {
   await ctx.close();
 }
 
-if (set === "carousel") {
+// Form: error state, success state, and the phone call bar's show/hide.
+async function formSet(sizeKey, label) {
+  const { ctx, page } = await open(sizeKey);
+  const bar = () => page.evaluate(() => document.querySelector(".callbar")?.hasAttribute("data-show"));
+  const barTop = await bar();
+  const h = await page.evaluate(() => document.querySelector("[data-hero]").offsetHeight);
+  await scrollTo(page, h + 400);
+  const barMid = await bar();
+  const form = page.locator("#contact form");
+  await form.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(800);
+  const barForm = await bar();
+  console.log(`[form ${label}] call bar shown: top ${barTop}, after hero ${barMid}, at form ${barForm}`);
+  await page.locator(".cf__send").click();
+  await page.waitForTimeout(300);
+  const errs = await page.locator(".cf__err").allTextContents();
+  console.log(`[form ${label}] errors: ${JSON.stringify(errs)}`);
+  await page.locator(".ct__grid").screenshot({ path: `${outDir}/${label}-form-error.png` });
+  await page.fill("#f-name", "Test Person");
+  await page.fill("#f-email", "test@example.com");
+  await page.fill("#f-phone", "(972) 555-0100");
+  await page.locator(".cf__send").click();
+  await page.waitForTimeout(1100);
+  const done = await page.locator(".cf__done").textContent().catch(() => null);
+  console.log(`[form ${label}] success: ${JSON.stringify(done)}`);
+  await page.locator("#contact").screenshot({ path: `${outDir}/${label}-contact-success.png` });
+  await ctx.close();
+}
+
+if (set === "form") {
+  await formSet("phone", "phone");
+  await formSet("desktop", "desktop");
+} else if (set === "carousel") {
   await carouselSet("phone", "phone");
   await carouselSet("desktop", "desktop");
 } else if (set === "loader") {

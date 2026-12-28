@@ -1,4 +1,5 @@
-import { firm, sentences } from "@/content/site";
+import { CallBar } from "@/components/site/CallBar";
+import { Contact } from "@/components/site/Contact";
 import { Hero } from "@/components/site/Hero";
 import { Loader } from "@/components/site/Loader";
 import { NoWinNoFee } from "@/components/site/NoWinNoFee";
@@ -25,18 +26,9 @@ export default function Home() {
         <People />
         <NoWinNoFee />
         <Testimonials />
-        {/* The full contact section waits for predictive-arc-04. This keeps #contact working. */}
-        <section id="contact" className="contact-temp" aria-labelledby="contact-title">
-          <div className="wrap">
-            <h2 id="contact-title" className="contact-temp__title">
-              {sentences.formTitle}
-            </h2>
-            <a className="btn btn-gold" href={firm.phoneHref}>
-              Call {firm.phoneDisplay}
-            </a>
-          </div>
-        </section>
+        <Contact />
       </main>
+      <CallBar />
       <SmoothScroll />
       <Loader />
     </>
