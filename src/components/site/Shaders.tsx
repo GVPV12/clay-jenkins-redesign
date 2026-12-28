@@ -1,0 +1,66 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
+import { ShaderSlot } from "./ShaderSlot";
+
+// OriginKit sources (src/components/originkit), modified for this one site.
+const RibbonGlow = dynamic(() => import("@/components/originkit/ui/ribbon-glow"), { ssr: false });
+const Hourglass = dynamic(() => import("@/components/originkit/ui/glowing-hourglass-shaped"), { ssr: false });
+
+function useReducedMotion() {
+  const [reduce, setReduce] = useState(false);
+  useEffect(() => {
+    const q = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const u = () => setReduce(q.matches);
+    u();
+    q.addEventListener("change", u);
+    return () => q.removeEventListener("change", u);
+  }, []);
+  return reduce;
+}
+
+// Behind the two-lawyers sentence. Brief: background #0A0A0A, color1 #ECAC0A,
+// color2 #6B4A05, speed 20, hover 30, 45% opacity, masked dark behind the text.
+export function RibbonGlowBg() {
+  const reduce = useReducedMotion();
+  return (
+    <ShaderSlot className="fx-layer fx-ribbon">
+      <RibbonGlow
+        background="#0A0A0A"
+        color1="#ECAC0A"
+        color2="#6B4A05"
+        speed={reduce ? 0 : 20}
+        hover={reduce ? 0 : 30}
+        style={{ minWidth: 0, minHeight: 0, width: "100%", height: "100%" }}
+      />
+    </ShaderSlot>
+  );
+}
+
+// Behind "1948". Brief: background #0A0A0A, baseColor #ECAC0A, accentColor
+// #6B4A05, fringe 20, density 120, speed 20, hover 30. No red, no rainbow edges:
+// the cool/violet fringe shares are off and its tint colours are gold.
+export function HourglassBg() {
+  return (
+    <ShaderSlot className="fx-layer fx-hourglass">
+      <Hourglass
+        background="#0A0A0A"
+        baseColor="#ECAC0A"
+        accentColor="#6B4A05"
+        fringe={20}
+        density={120}
+        speed={20}
+        {...({ hover: 30 } as object)}
+        advanced={{
+          cyanShare: 0,
+          violetShare: 0,
+          violetColor: "#ECAC0A",
+          midColor: "#6B4A05",
+          hazeColor: "#3A2708",
+        }}
+        style={{ width: "100%", height: "100%" }}
+      />
+    </ShaderSlot>
+  );
+}

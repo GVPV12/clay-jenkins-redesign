@@ -6,6 +6,7 @@ import { People } from "@/components/site/People";
 import { PracticeAreas } from "@/components/site/PracticeAreas";
 import { Results } from "@/components/site/Results";
 import { SiteChrome } from "@/components/site/SiteChrome";
+import { Testimonials } from "@/components/site/Testimonials";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { TrustStrip } from "@/components/site/TrustStrip";
 
@@ -23,8 +24,8 @@ export default function Home() {
         <Results />
         <People />
         <NoWinNoFee />
-        {/* Testimonials and the full contact section wait for the OriginKit
-            files (button-carousel, predictive-arc-04). This keeps #contact working. */}
+        <Testimonials />
+        {/* The full contact section waits for predictive-arc-04. This keeps #contact working. */}
         <section id="contact" className="contact-temp" aria-labelledby="contact-title">
           <div className="wrap">
             <h2 id="contact-title" className="contact-temp__title">

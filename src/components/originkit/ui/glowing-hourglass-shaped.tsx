@@ -8,10 +8,8 @@
 //   fringe={100}
 //   density={200}
 //   advanced={{"dust":88,"haze":4,"lean":100,"push":4,"seed":22,"bloom":65,"grain":12,"lanes":41,"stars":50,"twist":2,"fibres":175,"waistY":50,"breathe":6,"defocus":100,"flicker":30,"exposure":140,"midColor":"#8D6A61","vignette":10,"coreColor":"#D8CCC3","cyanShare":58,"dustColor":"#D8D0C8","flowSpeed":40,"hazeColor":"#6F5449","occupancy":54,"pushRadius":20,"streakWidth":1,"violetColor":"#8A6CFF","violetShare":85,"streakLength":27,"breathePeriod":6000}}
-//   baseColor={"#FF6800"}
+//   (preview colours removed: this project passes black and gold)
 //   placement={{"x":0,"y":0,"tilt":0,"angle":-180}}
-//   background={"#131212"}
-//   accentColor={"#FF0000"}
 "use client"
 import { useEffect, useRef, useState, type CSSProperties } from "react"
 
@@ -169,10 +167,11 @@ const HOVER_IN = 0.35
 const HOVER_OUT = 0.7
 
 // ── Defaults ────────────────────────────────────────────────────────────────
+// Brand defaults (black and gold); the orange/red library defaults are removed.
 const DEFAULTS = {
-    background: "#131212",
-    baseColor: "#FF6800",
-    accentColor: "#FF0000",
+    background: "#0A0A0A",
+    baseColor: "#ECAC0A",
+    accentColor: "#6B4A05",
     speed: 40,
     scale: 130,
     density: 200,
@@ -1309,7 +1308,8 @@ export default function LumenCinch(props: LumenCinchProps) {
         const applyResize = () => {
             resizePending = false
             if (!gl || W <= 0 || H <= 0) return
-            const dpr = Math.min(window.devicePixelRatio || 1, 2)
+            // Project rule (CLAUDE.md): DPR at most 1.5 on desktop, 1 on phones.
+            const dpr = Math.min(window.devicePixelRatio || 1, window.matchMedia("(max-width: 767px)").matches ? 1 : 1.5)
             let k = dpr * shown * QUALITY_LEVELS[quality]
             const px = W * H * k * k
             if (px > MAX_PIXELS) k *= Math.sqrt(MAX_PIXELS / px)

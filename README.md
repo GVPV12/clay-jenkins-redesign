@@ -7,6 +7,8 @@ This is a hiring exercise. It is not the firm's official website, and the contac
 - What was checked, and what is still missing: [DONE-REPORT.md](DONE-REPORT.md)
 - The full session transcript: [session.txt](session.txt)
 
+The shader and carousel effects are adapted from [OriginKit](https://www.originkit.dev) for this one site. They are not redistributed as a template or library.
+
 ## Run it
 
 Needs Node 22 or newer and pnpm.

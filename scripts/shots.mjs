@@ -109,6 +109,7 @@ async function sections(sizeKey, label) {
     ["two-lawyers", ".ppl__two"],
     ["since-1948", ".ppl__since"],
     ["no-win", ".nwf"],
+    ["testimonials", "#testimonials"],
     ["contact", "#contact"],
   ];
   for (const [name, sel] of list) {
@@ -116,6 +117,9 @@ async function sections(sizeKey, label) {
     if (!el) continue;
     const y = await el.evaluate((n) => n.getBoundingClientRect().top + window.scrollY);
     await scrollTo(page, Math.max(0, y - 72));
+    await page.waitForTimeout(1200); // let a shader mount and draw
+    const canvases = await page.evaluate(() => document.querySelectorAll(".fx-layer canvas").length);
+    if (canvases > 1) errors.push(`[${label} ${name}] ${canvases} shader canvases at once`);
     await el.screenshot({ path: `${outDir}/${label}-${name}.png` });
   }
   await ctx.close();
@@ -211,7 +215,34 @@ async function haloSet(sizeKey, label) {
   await ctx.close();
 }
 
-if (set === "loader") {
+// Carousel: arrow keys move it, aria-live text changes, height stays reserved.
+async function carouselSet(sizeKey, label) {
+  const { ctx, page } = await open(sizeKey);
+  const read = () =>
+    page.evaluate(() => ({
+      name: document.querySelector(".rc__live .rc__name")?.textContent,
+      panelH: Math.round(document.querySelector(".rc__panel").getBoundingClientRect().height),
+      active: document.querySelector(".rc__btn[data-active]")?.textContent,
+    }));
+  await page.locator(".rc__btn[data-active]").focus();
+  const a = await read();
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(700);
+  const b = await read();
+  await page.keyboard.press("ArrowLeft");
+  await page.waitForTimeout(700);
+  const c = await read();
+  console.log(`[carousel ${label}] start ${JSON.stringify(a)}`);
+  console.log(`[carousel ${label}] after ArrowRight ${JSON.stringify(b)}`);
+  console.log(`[carousel ${label}] after ArrowLeft ${JSON.stringify(c)}`);
+  await page.locator("#testimonials").screenshot({ path: `${outDir}/${label}-testimonials.png` });
+  await ctx.close();
+}
+
+if (set === "carousel") {
+  await carouselSet("phone", "phone");
+  await carouselSet("desktop", "desktop");
+} else if (set === "loader") {
   await loaderSet("phone", "phone");
   await loaderSet("desktop", "desktop");
   await haloSet("phone", "phone");

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { firm, lawyers, sentences } from "@/content/site";
+import { HourglassBg, RibbonGlowBg } from "./Shaders";
 
 // Team photo (the firm's current hero image), the two named lawyers, then the
 // two-lawyers sentence and 1948. Ribbon Glow and the Hourglass shader go behind
@@ -49,10 +50,12 @@ export function People() {
       </div>
 
       <div className="ppl__two" data-fx="ribbon-glow">
+        <RibbonGlowBg />
         <p className="ppl__two-text wrap">{sentences.twoLawyers}</p>
       </div>
 
       <div className="ppl__since" data-fx="hourglass">
+        <HourglassBg />
         <div className="ppl__since-inner wrap">
           <p className="ppl__year" aria-hidden="true">
             1948

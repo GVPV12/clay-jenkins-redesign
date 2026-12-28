@@ -4,7 +4,8 @@
 import * as React from "react"
 import { useEffect, useRef } from "react"
 
-const MAX_DPR = 2
+// Project rule (CLAUDE.md): DPR at most 1.5 on desktop, 1 on phones.
+const maxDpr = () => (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? 1 : 1.5)
 const NAME = "RibbonGlow"
 
 // Field shape, frozen (rule 11b): the "Glacier" composition from the preview.
@@ -293,10 +294,11 @@ function trackPointer(root: HTMLElement) {
     }
 }
 
+// Brand defaults (black and gold); the cyan/violet library defaults are removed.
 const DEFAULTS = {
-    background: "#0B0A10",
-    color1: "#2FD3F2",
-    color2: "#7B61FF",
+    background: "#0A0A0A",
+    color1: "#ECAC0A",
+    color2: "#6B4A05",
 }
 
 interface RibbonGlowProps {
@@ -382,7 +384,7 @@ export default function RibbonGlow(props: RibbonGlowProps) {
             const v = vRef.current
             clock = (clock + dt * v.speed) % 3600
 
-            const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR)
+            const dpr = Math.min(window.devicePixelRatio || 1, maxDpr())
             const cw = canvas.clientWidth || 1200
             const ch = canvas.clientHeight || 800
             const bw = Math.max(1, Math.round(cw * dpr))
