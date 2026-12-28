@@ -35,7 +35,9 @@ export function ShaderSlot({ children, className }: { children: ReactNode; class
         ratios.set(id, e.isIntersecting ? e.intersectionRatio : 0);
         pick();
       },
-      { threshold: Array.from({ length: 21 }, (_, i) => i / 20) },
+      // A quarter screen of look-ahead: the shader mounts before its section
+      // arrives, so it is already drawing when it scrolls into view.
+      { threshold: Array.from({ length: 21 }, (_, i) => i / 20), rootMargin: "25% 0px 25% 0px" },
     );
     io.observe(el);
     return () => {

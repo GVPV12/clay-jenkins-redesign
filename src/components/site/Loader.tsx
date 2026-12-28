@@ -9,7 +9,8 @@ const HeatmapLogo = dynamic(() => import("@/components/ui/heatmap-logo").then((m
 });
 
 const SEEN = "cj-loader-seen";
-const CAP_MS = 1500; // hard cap, including the 300ms fade
+const CAP_MS = 1500; // hard cap from when the loader appears, including the 300ms fade
+const MIN_MS = 1000; // long enough to register the mark and halo, never longer than the cap
 const FADE_MS = 300;
 
 // Once per session. The hero is already in the HTML behind it. The percentage
@@ -39,6 +40,7 @@ export function Loader() {
       return;
     }
 
+    const start = performance.now();
     let finished = false;
     const finish = () => {
       if (finished) return;
@@ -64,11 +66,13 @@ export function Loader() {
       t.then(() => {
         count += 1;
         setPct(Math.round((count / tasks.length) * 100));
-        if (count === tasks.length) window.setTimeout(finish, 120);
+        // Everything loaded: leave once the minimum time has passed.
+        if (count === tasks.length) window.setTimeout(finish, Math.max(120, MIN_MS - (performance.now() - start)));
       }),
     );
 
-    const cap = window.setTimeout(finish, Math.max(0, CAP_MS - FADE_MS - performance.now()));
+    // Hard cap, counted from when the loader appears (the CSS animation enforces the same).
+    const cap = window.setTimeout(finish, CAP_MS - FADE_MS);
     return () => window.clearTimeout(cap);
   }, []);
 

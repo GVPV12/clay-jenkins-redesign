@@ -1169,7 +1169,7 @@ section[id] {
   pointer-events: none;
 }
 .fx-layer > * {
-  animation: fx-in 900ms var(--ease-out) both;
+  animation: fx-in 450ms var(--ease-out) both;
 }
 @keyframes fx-in {
   from {
@@ -1228,7 +1228,7 @@ section[id] {
   font-family: var(--font-bodoni), Georgia, serif;
   font-weight: 500;
   font-variation-settings: "opsz" 30;
-  font-size: clamp(120px, 34vw, 520px);
+  font-size: clamp(104px, 30vw, 340px);
   line-height: 0.85;
   letter-spacing: -0.02em;
   color: var(--bone);
@@ -1240,14 +1240,19 @@ section[id] {
   line-height: 1.5;
 }
 @media (min-width: 900px) {
+  .ppl__year {
+    font-size: min(24vw, 340px);
+  }
   .ppl__since-inner {
     display: grid;
     grid-template-columns: auto 1fr;
-    align-items: end;
-    gap: var(--s6);
+    align-items: center;
+    gap: var(--s7);
   }
   .ppl__founding {
-    margin: 0 0 var(--s5);
+    margin: 0;
+    max-width: 22em;
+    font-size: clamp(20px, 1.6vw, 26px);
   }
 }
 

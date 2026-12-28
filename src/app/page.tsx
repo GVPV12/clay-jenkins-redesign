@@ -6,6 +6,7 @@ import { NoWinNoFee } from "@/components/site/NoWinNoFee";
 import { People } from "@/components/site/People";
 import { PracticeAreas } from "@/components/site/PracticeAreas";
 import { Results } from "@/components/site/Results";
+import { ShaderPreload } from "@/components/site/Shaders";
 import { SiteChrome } from "@/components/site/SiteChrome";
 import { Testimonials } from "@/components/site/Testimonials";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
@@ -30,6 +31,7 @@ export default function Home() {
       </main>
       <CallBar />
       <SmoothScroll />
+      <ShaderPreload />
       <Loader />
     </>
   );

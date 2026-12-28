@@ -5,9 +5,29 @@ import { useEffect, useState } from "react";
 import { ShaderSlot } from "./ShaderSlot";
 
 // OriginKit sources (src/components/originkit), modified for this one site.
-const RibbonGlow = dynamic(() => import("@/components/originkit/ui/ribbon-glow"), { ssr: false });
-const Hourglass = dynamic(() => import("@/components/originkit/ui/glowing-hourglass-shaped"), { ssr: false });
-const PredictiveArc = dynamic(() => import("@/components/originkit/ui/predictive-arc-04"), { ssr: false });
+const loadRibbon = () => import("@/components/originkit/ui/ribbon-glow");
+const loadHourglass = () => import("@/components/originkit/ui/glowing-hourglass-shaped");
+const loadArc = () => import("@/components/originkit/ui/predictive-arc-04");
+const RibbonGlow = dynamic(loadRibbon, { ssr: false });
+const Hourglass = dynamic(loadHourglass, { ssr: false });
+const PredictiveArc = dynamic(loadArc, { ssr: false });
+
+// Still lazy (nothing in the first load), but once the page has loaded and the
+// browser is idle, the shader code downloads so each one starts instantly.
+export function ShaderPreload() {
+  useEffect(() => {
+    const run = () => {
+      loadRibbon();
+      loadHourglass();
+      loadArc();
+    };
+    const idle = (cb: () => void) =>
+      "requestIdleCallback" in window ? window.requestIdleCallback(cb, { timeout: 2500 }) : window.setTimeout(cb, 1200);
+    if (document.readyState === "complete") idle(run);
+    else window.addEventListener("load", () => idle(run), { once: true });
+  }, []);
+  return null;
+}
 
 // Crowning the contact section. Brief: background #0A0A0A, baseColor #2A1C02,
 // accentColor #ECAC0A, highlight #FFF3D1, speed 30.
