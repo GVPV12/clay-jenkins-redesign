@@ -20,6 +20,8 @@ interface TrueFocusProps {
   cornerSize?: number;
   borderWidth?: number;
   unfocusedOpacity?: number;
+  /** Full passes through the words before every word stays sharp. 0 = loop forever. */
+  cycles?: number;
 }
 
 interface FocusRect {
@@ -48,21 +50,41 @@ const TrueFocus: FC<TrueFocusProps> = ({
   easing = 'smooth',
   blurAmount = 5,
   focusScale = 1,
-  borderColor = 'green',
+  borderColor = '#ECAC0A',
   highlightColor,
   glowColor = 'transparent',
   animationDuration = 0.5,
   pauseBetweenAnimations = 1,
   cornerSize = 16,
   borderWidth = 3,
-  unfocusedOpacity = 1
+  unfocusedOpacity = 1,
+  cycles = 0
 }) => {
   const words = sentence.split(separator).filter(word => word.trim() !== '');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [focusRect, setFocusRect] = useState<FocusRect | null>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLSpanElement>(null);
   const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const reduceMotion = useReducedMotion();
+  // Starts when it scrolls into view; after `cycles` passes every word stays sharp.
+  const [started, setStarted] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const done = finished || !!reduceMotion;
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setStarted(true);
+      return;
+    }
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        setStarted(true);
+        io.disconnect();
+      }
+    }, { threshold: 0.6 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const duration = reduceMotion ? 0 : animationDuration;
   const activeIndex = words.length ? currentIndex % words.length : -1;
   const spring = easing === 'spring' && !reduceMotion;
@@ -71,9 +93,16 @@ const TrueFocus: FC<TrueFocusProps> = ({
     : { duration, ease: SMOOTH_EASE };
 
   useEffect(() => {
-    if (manualMode || words.length < 2) return;
+    if (manualMode || words.length < 2 || !started || done) return;
+    let steps = 0;
     const interval = setInterval(
       () => {
+        steps += 1;
+        if (cycles > 0 && steps >= cycles * words.length) {
+          clearInterval(interval);
+          setFinished(true);
+          return;
+        }
         const roll = Math.random();
         setCurrentIndex(prev => {
           const current = prev % words.length;
@@ -85,7 +114,7 @@ const TrueFocus: FC<TrueFocusProps> = ({
       (animationDuration + pauseBetweenAnimations) * 1000
     );
     return () => clearInterval(interval);
-  }, [manualMode, animationDuration, pauseBetweenAnimations, words.length, order]);
+  }, [manualMode, animationDuration, pauseBetweenAnimations, words.length, order, started, done, cycles]);
 
   useIsomorphicLayoutEffect(() => {
     const container = containerRef.current;
@@ -150,8 +179,8 @@ const TrueFocus: FC<TrueFocusProps> = ({
   const glow = `drop-shadow(0 0 4px ${glowColor})`;
 
   return (
-    <div
-      className="relative flex gap-[1em] justify-center items-center flex-wrap outline-none select-none"
+    <span
+      className="relative flex gap-x-[0.28em] justify-start items-center flex-wrap outline-none select-none"
       ref={containerRef}
     >
       {focusStyle === 'highlight' && shapes && (
@@ -166,14 +195,14 @@ const TrueFocus: FC<TrueFocusProps> = ({
       )}
 
       {words.map((word, index) => {
-        const isActive = index === activeIndex;
+        const isActive = done || index === activeIndex;
         return (
           <span
             key={index}
             ref={el => {
               wordRefs.current[index] = el;
             }}
-            className="relative text-[3rem] font-black cursor-pointer outline-none select-none"
+            className="relative outline-none select-none whitespace-nowrap"
             style={{
               filter: `blur(${isActive ? 0 : blurAmount}px)`,
               opacity: isActive ? 1 : unfocusedOpacity,
@@ -189,8 +218,8 @@ const TrueFocus: FC<TrueFocusProps> = ({
         );
       })}
 
-      {shapes && corners && focusStyle !== 'highlight' && (
-        <div className="absolute top-0 left-0 pointer-events-none" aria-hidden="true">
+      {!done && shapes && corners && focusStyle !== 'highlight' && (
+        <span className="absolute top-0 left-0 pointer-events-none" aria-hidden="true">
           {focusStyle === 'box' && (
             <motion.span
               className="absolute left-0 top-0 box-border rounded-md"
@@ -235,9 +264,9 @@ const TrueFocus: FC<TrueFocusProps> = ({
                 />
               );
             })}
-        </div>
+        </span>
       )}
-    </div>
+    </span>
   );
 };
 

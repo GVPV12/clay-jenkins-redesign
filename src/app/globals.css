@@ -1252,12 +1252,11 @@ section[id] {
   line-height: 1;
   margin: 0;
 }
-.nwf__title span {
-  white-space: nowrap;
-}
+/* TrueFocus: "No win." and "No fee." on one line on phones, stacked on desktop. */
 @media (min-width: 900px) {
-  .nwf__title span {
-    display: block;
+  .nwf__title > span {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 .nwf__list {

@@ -252,6 +252,7 @@ async function formSet(sizeKey, label) {
   await page.waitForTimeout(800);
   const barForm = await bar();
   console.log(`[form ${label}] call bar shown: top ${barTop}, after hero ${barMid}, at form ${barForm}`);
+  await page.screenshot({ path: `${outDir}/${label}-viewport-at-form.png` }); // real viewport, no stitching
   await page.locator(".cf__send").click();
   await page.waitForTimeout(300);
   const errs = await page.locator(".cf__err").allTextContents();
@@ -268,7 +269,29 @@ async function formSet(sizeKey, label) {
   await ctx.close();
 }
 
-if (set === "form") {
+// TrueFocus: mid-cycle, then after two cycles both phrases must be sharp.
+async function effectsSet(sizeKey, label) {
+  const { ctx, page } = await open(sizeKey);
+  const el = page.locator(".nwf");
+  await el.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1000);
+  await el.screenshot({ path: `${outDir}/${label}-truefocus-cycling.png` });
+  await page.waitForTimeout(7000);
+  const filters = await page.evaluate(() =>
+    Array.from(document.querySelectorAll(".nwf__title > span > span:not([aria-hidden])")).map(
+      (s) => `${s.textContent}: ${getComputedStyle(s).filter}`,
+    ),
+  );
+  const frame = await page.locator(".nwf__title [aria-hidden=true]").count();
+  console.log(`[truefocus ${label}] after 8s: ${JSON.stringify(filters)}, frame elements: ${frame}`);
+  await el.screenshot({ path: `${outDir}/${label}-truefocus-done.png` });
+  await ctx.close();
+}
+
+if (set === "effects") {
+  await effectsSet("phone", "phone");
+  await effectsSet("desktop", "desktop");
+} else if (set === "form") {
   await formSet("phone", "phone");
   await formSet("desktop", "desktop");
 } else if (set === "carousel") {

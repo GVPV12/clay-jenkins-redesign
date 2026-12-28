@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { firm, nav, sentences } from "@/content/site";
+import BlurText from "@/components/BlurText";
 import { ArcBg } from "./Shaders";
 
 type Field = "name" | "email" | "phone" | "message";
@@ -61,9 +62,8 @@ export function Contact() {
       </div>
       <div className="ct__inner wrap">
         <div className="ct__head">
-          {/* BlurText goes on this heading at checkpoint D. */}
           <h2 id="contact-title" className="ct__title">
-            {sentences.formTitle}
+            <BlurText text={sentences.formTitle} animateBy="words" direction="top" delay={70} />
           </h2>
           <p className="ct__intro">{sentences.formIntro}</p>
         </div>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BlurText from "@/components/BlurText";
 import { firm, practiceAreas } from "@/content/site";
 
 export function PracticeAreas() {
@@ -10,7 +11,7 @@ export function PracticeAreas() {
       <div className="pa__inner wrap">
         <div className="pa__head">
           <h2 id="pa-title" className="pa__title">
-            What happened to you?
+            <BlurText text="What happened to you?" animateBy="words" direction="top" delay={90} />
           </h2>
           {/* The firm's own line from its homepage. */}
           <p className="pa__lead">We represent victims in a wide variety of injury accident cases.</p>

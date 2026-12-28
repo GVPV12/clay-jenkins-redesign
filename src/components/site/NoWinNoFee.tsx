@@ -1,4 +1,5 @@
 import Image from "next/image";
+import TrueFocus from "@/components/TrueFocus";
 import { benefits, firm } from "@/content/site";
 
 export function NoWinNoFee() {
@@ -16,9 +17,19 @@ export function NoWinNoFee() {
       </div>
       <div className="nwf__inner wrap">
         <div className="nwf__text">
-          {/* TrueFocus replaces this heading's styling at checkpoint D. */}
+          {/* TrueFocus: gold frame, light blur, two cycles, then both phrases stay sharp. */}
           <h2 id="nwf-title" className="nwf__title">
-            <span>No win.</span> <span>No fee.</span>
+            <TrueFocus
+              sentence="No win.|No fee."
+              separator="|"
+              borderColor="#ECAC0A"
+              blurAmount={2}
+              borderWidth={2}
+              cornerSize={14}
+              animationDuration={0.6}
+              pauseBetweenAnimations={0.9}
+              cycles={2}
+            />
           </h2>
           <ul className="nwf__list">
             {benefits.map((b) => (
