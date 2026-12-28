@@ -229,7 +229,9 @@ export default function ReviewCarousel({ items, buttonCount = 7, buttonSize = 52
                                     type="button"
                                     className="rc__btn"
                                     data-active={isActive || undefined}
-                                    aria-label={`Review by ${items[i].name}`}
+                                    // The accessible name starts with the visible initials
+                                    // (Lighthouse: label-content-name-mismatch).
+                                    aria-label={`${items[i].initials}, review by ${items[i].name}`}
                                     aria-current={isActive ? "true" : undefined}
                                     tabIndex={st.hidden ? -1 : 0}
                                     style={{ transform: `rotate(${-st.deg}deg)` }}

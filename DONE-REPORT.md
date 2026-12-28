@@ -36,7 +36,9 @@ Every line starts as ❌. It becomes ✅ only after checking it on the live link
 | ❌ | No console errors | Locally (`next start` and `next dev`) there are none. On the live site every page load logs React error #418 (hydration mismatch). Cause, found by diffing the served HTML against a local build: Netlify injects an HTML comment ("This site is hosted on Netlify…") into `<head>`. Grecia turned the notice off in Netlify, but on 2026-12-28 the newest deploy still served the comment. A "Clear cache and deploy" may be needed. The page still works, because React rebuilds the affected part, but the loader restarts once when that happens. |
 | ✅ | `pnpm build` passes | Passes on every checkpoint, locally and on Netlify. |
 | ✅ | `pnpm build` passes without `kit/` | Local test (it cannot run on the live link): `kit/` renamed, `pnpm build` passed, `kit/` restored. `git ls-files kit` returns nothing, so the folder is not in the repository. |
-| ❌ | Mobile LCP under 2.5s, CLS under 0.05, Lighthouse accessibility 95+ | Not measured. |
+| ✅ | CLS under 0.05 | Lighthouse 12, mobile profile, on the live URL (2026-12-28): **CLS 0.000**. Report: `proof/lighthouse-mobile.json`. |
+| ✅ | Lighthouse accessibility 95+ | Same run: **accessibility 100**. It also flagged `label-content-name-mismatch` (carousel buttons showed "CK" but were named "Review by Carol Ketchersid"). The name now starts with the initials. |
+| ❌ | Mobile LCP under 2.5s | Same run: **LCP 4.84s** (performance score 46). The LCP element was the back clouds image: lazy, and fetched at 3,840px on a phone. Breakdown: 1.0s time to first byte (Netlify), 0.76s load delay, 0.53s download, about 2.5s render delay. Fixed since: the clouds load eagerly at about a quarter of the pixels. Not re-measured yet. Part of the render delay comes from the Netlify-injected comment, which makes React rebuild the page on load (see "No console errors"). |
 
 ## No default AI design, checked against the live screenshots
 

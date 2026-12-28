@@ -16,8 +16,11 @@ export function Hero() {
           alt=""
           width={1920}
           height={717}
-          sizes="(max-width: 767px) 320vw, 150vw"
-          quality={70}
+          // Lighthouse (mobile) found this the LCP element: lazy, and fetched at
+          // 3840px. It is soft (55%, masked), so a smaller file looks the same.
+          sizes="(max-width: 767px) 160vw, 110vw"
+          quality={55}
+          loading="eager"
         />
       </div>
 
@@ -58,8 +61,8 @@ export function Hero() {
           alt=""
           width={2576}
           height={986}
-          sizes="(max-width: 767px) 300vw, 140vw"
-          quality={70}
+          sizes="(max-width: 767px) 180vw, 120vw"
+          quality={60}
           loading="eager"
         />
         {/* Patch: the same image shifted 25% left, masked to a soft oval, so
@@ -71,8 +74,8 @@ export function Hero() {
           alt=""
           width={2576}
           height={986}
-          sizes="(max-width: 767px) 300vw, 140vw"
-          quality={70}
+          sizes="(max-width: 767px) 180vw, 120vw"
+          quality={60}
           loading="eager"
         />
       </div>
