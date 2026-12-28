@@ -15,6 +15,14 @@ import { TrustStrip } from "@/components/site/TrustStrip";
 export default function Home() {
   return (
     <>
+      <link
+        rel="preload"
+        as="image"
+        href="/hero/lady-justice-mobile-384.avif"
+        type="image/avif"
+        media="(max-width: 767px)"
+        fetchPriority="high"
+      />
       <a className="sr-only-focusable btn btn-gold skip-link" href="#main">
         Skip to content
       </a>

@@ -688,9 +688,6 @@
   display: none;
 }
 
-.hero__statue-area picture {
-  display: contents;
-}
 .hero__statue-area {
   position: relative;
   z-index: 3;
