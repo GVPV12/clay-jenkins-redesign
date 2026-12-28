@@ -30,6 +30,10 @@ if (!base) {
 
 const sizes = {
   desktop: { width: 1440, height: 900 },
+  laptop1280x720: { width: 1280, height: 720 },
+  laptop1280x800: { width: 1280, height: 800 },
+  laptop1366x768: { width: 1366, height: 768 },
+  laptop1536x864: { width: 1536, height: 864 },
   phone: { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
   phoneShort: { width: 390, height: 664, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
   phoneSmall: { width: 360, height: 800, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
@@ -94,7 +98,48 @@ async function fullPage(sizeKey, label, opts) {
   await ctx.close();
 }
 
-if (set === "hero") {
+async function sections(sizeKey, label) {
+  const { ctx, page } = await open(sizeKey);
+  const list = [
+    ["trust", ".trust"],
+    ["practice", "#practice-areas"],
+    ["results", "#results"],
+    ["team", ".ppl__team"],
+    ["lawyers", ".ppl__intro"],
+    ["two-lawyers", ".ppl__two"],
+    ["since-1948", ".ppl__since"],
+    ["no-win", ".nwf"],
+    ["contact", "#contact"],
+  ];
+  for (const [name, sel] of list) {
+    const el = await page.$(sel);
+    if (!el) continue;
+    const y = await el.evaluate((n) => n.getBoundingClientRect().top + window.scrollY);
+    await scrollTo(page, Math.max(0, y - 72));
+    await el.screenshot({ path: `${outDir}/${label}-${name}.png` });
+  }
+  await ctx.close();
+}
+
+async function heroAt(sizeKey, label, percents) {
+  const { ctx, page } = await open(sizeKey);
+  const h = await page.evaluate(() => document.querySelector("[data-hero]").offsetHeight);
+  for (const p of percents) {
+    await scrollTo(page, Math.round((h * p) / 100));
+    await page.screenshot({ path: `${outDir}/${label}-hero-${p}.png` });
+  }
+  await ctx.close();
+}
+
+if (set === "laptop") {
+  for (const k of ["laptop1280x720", "laptop1280x800", "laptop1366x768", "laptop1536x864"]) {
+    await heroAt(k, k.replace("laptop", "laptop-"), [0, 50]);
+  }
+  await heroAt("desktop", "desktop-1440x900", [0, 50]);
+} else if (set === "sections") {
+  await sections("desktop", "desktop");
+  await sections("phone", "phone");
+} else if (set === "hero") {
   await heroSet("desktop", "desktop");
   await heroSet("phone", "phone");
   await firstScreen("phoneShort", "phone-390x664");

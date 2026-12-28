@@ -164,7 +164,7 @@ export const lawyers = [
 ] as const;
 
 export const seals = [
-  { src: "/firm/avvo-rating.webp", alt: "Avvo rating seal" },
+  { src: "/firm/avvo-rating.webp", alt: "Avvo Rating 10.0, Superb, Top Attorney, Personal Injury" },
   { src: "/firm/million-dollar-advocates-forum.webp", alt: "Million Dollar Advocates Forum seal" },
   {
     src: "/firm/voted-best-ellis-county.webp",

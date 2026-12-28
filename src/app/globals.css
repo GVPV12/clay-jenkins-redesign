@@ -513,6 +513,7 @@
     --head-h: calc(2 * var(--lh) * var(--fs));
     /* statue travel .25 x 5.2fs = 1.3fs >= heading travel .6 x 2.16fs = 1.296fs */
     --statue-h: calc(var(--fs) * 5.2);
+    --statue-top: calc(var(--top) + var(--fs) * var(--lh) * 1.06);
     --top: max(96px, 11svh);
     display: block;
     padding-top: 0;
@@ -524,10 +525,14 @@
     margin-left: -75vw;
     bottom: -12%;
   }
+  /* Anchored to the statue, not the screen bottom: the cloud art is 140vw
+     wide (53.6vw tall) and its dip floor sits 35% down (18.75vw), so the
+     clouds meet her at 48% of her height on every laptop and desktop size. */
   .hero__clouds-front {
     width: 140vw;
     margin-left: -70vw;
-    bottom: -25%;
+    bottom: auto;
+    top: calc(var(--statue-top) + var(--statue-h) * 0.48 - 18.75vw);
   }
   .hero__head {
     position: absolute;
@@ -568,7 +573,7 @@
     position: absolute;
     left: 0;
     right: 0;
-    top: calc(var(--top) + var(--fs) * var(--lh) * 1.06);
+    top: var(--statue-top);
     height: var(--statue-h);
   }
   .hero__statue {
@@ -599,6 +604,608 @@
     font-size: var(--t-lead);
     margin-bottom: var(--s1);
   }
+}
+
+/* ------------------------------------------------------------------
+   Shared layout
+   ------------------------------------------------------------------ */
+.wrap {
+  width: 100%;
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.skip-link {
+  position: fixed;
+  z-index: 60;
+  top: 8px;
+  left: 8px;
+}
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+/* ------------------------------------------------------------------
+   Trust strip: four seals, one height, between hairlines
+   ------------------------------------------------------------------ */
+.trust {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.trust__list {
+  list-style: none;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--s5);
+  padding-bottom: var(--s5);
+}
+.trust__list img {
+  display: block;
+  height: 64px;
+  width: auto;
+}
+@media (min-width: 768px) {
+  .trust__list {
+    justify-content: center;
+    gap: var(--s7);
+    padding-top: var(--s6);
+    padding-bottom: var(--s6);
+  }
+  .trust__list img {
+    height: 88px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Practice areas: a large Bodoni list over the library, heading sticky
+   ------------------------------------------------------------------ */
+.pa {
+  position: relative;
+  isolation: isolate;
+  padding: var(--s7) 0 var(--s7);
+  overflow: hidden;
+}
+.pa__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.pa__bg img {
+  object-fit: cover;
+  object-position: 30% 50%;
+}
+.pa__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--ink) 0%,
+    rgb(10 10 10 / 0.82) 22%,
+    rgb(10 10 10 / 0.82) 78%,
+    var(--ink) 100%
+  );
+}
+.pa__title {
+  font-size: var(--t-h2);
+  line-height: 1.02;
+  margin: 0;
+  text-wrap: balance;
+}
+.pa__lead {
+  margin: var(--s4) 0 0;
+  max-width: 28em;
+  color: var(--mute);
+  font-size: var(--t-lead);
+}
+.pa__list {
+  list-style: none;
+  margin: var(--s6) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.pa__list li {
+  border-bottom: 1px solid var(--line);
+}
+.pa__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  min-height: 60px;
+  padding: var(--s3) 0;
+  font-family: var(--font-bodoni), Georgia, serif;
+  font-weight: 500;
+  font-variation-settings: "opsz" 30;
+  font-size: clamp(26px, 3.6vw, 58px);
+  line-height: 1.1;
+  color: var(--bone);
+  transition:
+    color var(--ui) var(--ease-out),
+    opacity var(--ui) var(--ease-out);
+}
+.pa__arrow {
+  font-family: var(--font-instrument), sans-serif;
+  font-size: 0.5em;
+  transition: transform var(--ui) var(--ease-out);
+}
+.pa__list:has(.pa__link:hover, .pa__link:focus-visible) .pa__link:not(:hover):not(:focus-visible) {
+  opacity: 0.32;
+}
+.pa__link:hover,
+.pa__link:focus-visible {
+  color: var(--gold);
+}
+.pa__link:hover .pa__arrow,
+.pa__link:focus-visible .pa__arrow {
+  transform: translateX(6px);
+}
+@media (min-width: 1024px) {
+  .pa {
+    padding: var(--s8) 0;
+  }
+  .pa__inner {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--s6);
+    align-items: start;
+  }
+  .pa__head {
+    position: sticky;
+    top: 136px;
+  }
+  .pa__title {
+    font-size: clamp(44px, 4.6vw, 80px);
+  }
+  /* Extra ink on the left so the lead line holds contrast over the busts. */
+  .pa__bg::after {
+    background:
+      linear-gradient(to right, rgb(10 10 10 / 0.7) 0%, rgb(10 10 10 / 0) 45%),
+      linear-gradient(
+        to bottom,
+        var(--ink) 0%,
+        rgb(10 10 10 / 0.82) 22%,
+        rgb(10 10 10 / 0.82) 78%,
+        var(--ink) 100%
+      );
+  }
+  .pa__list {
+    margin-top: 0;
+  }
+  .pa__link {
+    padding: var(--s4) 0;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Results: one hero figure, a ruled list, the note
+   ------------------------------------------------------------------ */
+.res {
+  padding: var(--s7) 0;
+}
+.res__title {
+  font-size: var(--t-h3);
+  line-height: 1.15;
+  margin: 0;
+  max-width: 16em;
+}
+.res__top {
+  margin-top: var(--s5);
+  padding-bottom: var(--s5);
+  border-bottom: 1px solid var(--line);
+}
+.res__figure {
+  margin: 0;
+  font-family: var(--font-bodoni), Georgia, serif;
+  font-weight: 500;
+  font-variation-settings: "opsz" 30;
+  font-size: clamp(52px, 15.4vw, 272px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--bone);
+}
+@media (min-width: 900px) {
+  .res__figure {
+    font-size: min(17.4vw, 300px);
+  }
+}
+.res__top-meta {
+  margin-top: var(--s4);
+  max-width: 36em;
+}
+.res__type,
+.res__row-type {
+  margin: 0;
+  color: var(--gold);
+  font-weight: 600;
+}
+.res__desc {
+  margin: var(--s2) 0 0;
+  font-size: var(--t-lead);
+  line-height: 1.45;
+}
+.res__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.res__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s1) var(--s4);
+  padding: var(--s4) 0;
+  border-bottom: 1px solid var(--line);
+}
+.res__row-figure {
+  font-family: var(--font-bodoni), Georgia, serif;
+  font-weight: 500;
+  font-variation-settings: "opsz" 30;
+  font-size: clamp(30px, 3.4vw, 52px);
+  line-height: 1.05;
+}
+.res__row-type {
+  align-self: center;
+  color: var(--mute);
+  font-weight: 500;
+}
+.res__row-desc {
+  grid-column: 1 / -1;
+  color: var(--bone);
+  max-width: 40em;
+}
+.res__note {
+  margin: var(--s5) 0 0;
+  max-width: 40em;
+  color: var(--mute);
+}
+@media (min-width: 900px) {
+  .res {
+    padding: var(--s8) 0 var(--s7);
+  }
+  .res__top {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .res__top-meta {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s4);
+    max-width: 44em;
+    margin-left: 0.06em;
+  }
+  .res__top-meta .res__desc {
+    margin: 0;
+  }
+  .res__row {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1.2fr) minmax(0, 5fr);
+    align-items: baseline;
+    gap: var(--s5);
+    padding: var(--s5) 0;
+  }
+  .res__row-type {
+    align-self: baseline;
+  }
+  .res__row-desc {
+    grid-column: auto;
+  }
+}
+
+/* ------------------------------------------------------------------
+   The people
+   ------------------------------------------------------------------ */
+.ppl {
+  padding-top: var(--s6);
+}
+.ppl__team {
+  margin: 0;
+}
+.ppl__team img {
+  display: block;
+  width: 100%;
+  height: auto; /* full frame: nobody cropped out */
+}
+.ppl__intro {
+  padding-top: var(--s6);
+  padding-bottom: var(--s7);
+}
+.ppl__title {
+  font-size: var(--t-h2);
+  line-height: 1.02;
+  margin: 0;
+}
+.ppl__lawyers {
+  list-style: none;
+  margin: var(--s5) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s4);
+}
+.ppl__lawyer-link {
+  display: grid;
+  gap: var(--s2);
+}
+.ppl__photo {
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--ink-2);
+}
+.ppl__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  transition: transform 600ms var(--ease-out);
+}
+.ppl__name {
+  font-family: var(--font-bodoni), Georgia, serif;
+  font-weight: 500;
+  font-variation-settings: "opsz" 30;
+  font-size: clamp(24px, 2.2vw, 34px);
+  line-height: 1.1;
+  margin-top: var(--s2);
+}
+.ppl__bio {
+  color: var(--mute);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  min-height: 24px;
+}
+.ppl__lawyer-link:hover .ppl__bio,
+.ppl__lawyer-link:focus-visible .ppl__bio {
+  color: var(--gold);
+  text-decoration-color: var(--gold);
+}
+@media (hover: hover) {
+  .ppl__lawyer-link:hover .ppl__photo img {
+    transform: scale(1.03);
+  }
+}
+/* The firm's direct line, under the heading (desktop) or the lawyers (phone). */
+.ppl__reach {
+  margin-top: var(--s6);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: var(--s2);
+}
+.ppl__reach p,
+.ppl__reach address {
+  margin: 0;
+  font-style: normal;
+}
+.ppl__reach-line {
+  color: var(--bone);
+}
+.ppl__reach-phone {
+  justify-self: start;
+  font-family: var(--font-bodoni), Georgia, serif;
+  font-weight: 500;
+  font-variation-settings: "opsz" 30;
+  font-size: clamp(36px, 3.6vw, 56px);
+  line-height: 1.1;
+  font-variant-numeric: lining-nums;
+  padding: var(--s1) 0;
+  transition: color var(--ui) var(--ease-out);
+}
+.ppl__reach-phone:hover {
+  color: var(--gold);
+}
+.ppl__reach-addr,
+.ppl__reach-es {
+  color: var(--mute);
+}
+@media (min-width: 900px) {
+  .ppl__intro {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    grid-template-areas:
+      "title lawyers"
+      "reach lawyers";
+    grid-template-rows: auto 1fr;
+    column-gap: var(--s6);
+    padding-top: var(--s7);
+    padding-bottom: var(--s8);
+  }
+  .ppl__title {
+    grid-area: title;
+    text-wrap: balance;
+  }
+  .ppl__lawyers {
+    grid-area: lawyers;
+    margin-top: 0;
+    gap: var(--s5);
+  }
+  .ppl__reach {
+    grid-area: reach;
+    align-self: end;
+    margin-top: var(--s6);
+  }
+  /* 3:4 anchored to the bottom: keeps the gavel in Clay's hand, trims only
+     background above the heads. */
+  .ppl__photo {
+    aspect-ratio: 3 / 4;
+  }
+  .ppl__photo img {
+    object-position: 50% 100%;
+  }
+}
+
+/* Two lawyers per case: the sentence, large. Ribbon Glow goes behind it
+   (checkpoint D); this gradient is its CSS fallback. */
+.ppl__two {
+  position: relative;
+  padding: var(--s8) 0;
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(70% 60% at 80% 50%, rgb(107 74 5 / 0.28), transparent 70%),
+    var(--ink);
+}
+.ppl__two-text {
+  margin: 0 auto;
+  font-family: var(--font-bodoni), Georgia, serif;
+  font-weight: 500;
+  font-variation-settings: "opsz" 30;
+  font-size: clamp(32px, 4.6vw, 80px);
+  line-height: 1.12;
+  color: var(--bone);
+  text-wrap: balance;
+}
+
+/* 1948: one giant figure and the founding sentence. The Hourglass shader
+   goes behind it (checkpoint D); dark ink is its fallback. */
+.ppl__since {
+  position: relative;
+  padding: var(--s7) 0 var(--s8);
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+.ppl__year {
+  margin: 0;
+  font-family: var(--font-bodoni), Georgia, serif;
+  font-weight: 500;
+  font-variation-settings: "opsz" 30;
+  font-size: clamp(120px, 34vw, 520px);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+}
+.ppl__founding {
+  margin: var(--s5) 0 0;
+  max-width: 24em;
+  font-size: var(--t-lead);
+  line-height: 1.5;
+}
+@media (min-width: 900px) {
+  .ppl__since-inner {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: var(--s6);
+  }
+  .ppl__founding {
+    margin: 0 0 var(--s5);
+  }
+}
+
+/* ------------------------------------------------------------------
+   No win. No fee.
+   Phone: image above, text below. Desktop: gavel left, text on the dark
+   right half; the image's #131313 is faded into --ink.
+   ------------------------------------------------------------------ */
+.nwf {
+  position: relative;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+.nwf__img {
+  position: relative;
+  height: 62vw;
+  overflow: hidden;
+}
+.nwf__img img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+.nwf__inner {
+  position: relative;
+  padding-bottom: var(--s7);
+}
+.nwf__title {
+  font-size: clamp(48px, 7vw, 120px);
+  line-height: 1;
+  margin: 0;
+}
+.nwf__title span {
+  white-space: nowrap;
+}
+@media (min-width: 900px) {
+  .nwf__title span {
+    display: block;
+  }
+}
+.nwf__list {
+  list-style: none;
+  margin: var(--s5) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.nwf__list li {
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.45;
+}
+.nwf__actions {
+  margin-top: var(--s5);
+  display: grid;
+  gap: var(--s3);
+}
+@media (min-width: 900px) {
+  .nwf {
+    min-height: min(56vw, 900px);
+    display: flex;
+    align-items: center;
+  }
+  .nwf__img {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+  .nwf__img img {
+    left: -6%;
+    height: 100%;
+    -webkit-mask-image:
+      linear-gradient(to right, #000 40%, transparent 72%),
+      linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, #000 40%, transparent 72%),
+      linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .nwf__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: var(--s8);
+    padding-bottom: var(--s8);
+  }
+  .nwf__text {
+    grid-column: 2;
+  }
+  .nwf__list {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--s5);
+  }
+  .nwf__actions {
+    grid-template-columns: auto auto;
+    justify-content: start;
+  }
+}
+
+/* Temporary: holds #contact until the contact section is built. */
+.contact-temp {
+  padding: var(--s8) 0;
+  border-top: 1px solid var(--line);
+}
+.contact-temp__title {
+  font-size: var(--t-h2);
+  line-height: 1.05;
+  margin: 0 0 var(--s5);
+  max-width: 14em;
 }
 
 @media (prefers-reduced-motion: reduce) {

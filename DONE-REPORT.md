@@ -1,6 +1,6 @@
 # Done report: Clay Jenkins homepage
 
-- Live site:
+- Live site: https://clay-jenkins-redesign.netlify.app
 - Instructions file: [CLAUDE.md](CLAUDE.md)
 - Claude session: [session.txt](session.txt)
 - Time spent:
