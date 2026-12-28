@@ -36,16 +36,22 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${bodoni.variable} ${instrument.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Loader runs once per session: hide it before first paint on repeat views. */}
+      <body>
+        {/* Loader runs once per session: hide it before first paint on repeat views.
+            At the start of <body>, not in <head>: a non-hoistable script in <head>
+            makes React hydrate the head node by node, and Netlify injects an HTML
+            comment there, which caused React error #418 on the live site. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
               "try{if(sessionStorage.getItem('cj-loader-seen')==='1')document.documentElement.classList.add('no-loader')}catch(e){}",
           }}
         />
-      </head>
-      <body>{children}</body>
+        <noscript>
+          <style>{".ppl__two-text .word{color:#F4EFE6!important}"}</style>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }

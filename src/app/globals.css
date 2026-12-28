@@ -462,17 +462,22 @@
   justify-items: center;
   gap: var(--s4);
   background: var(--ink);
-  animation: bl-out 600ms var(--ease-out) 900ms forwards; /* hard cap, even without JS */
+  animation: bl-out 150ms var(--ease-out) 450ms forwards; /* hard cap, even without JS */
 }
 .bl.is-done {
   opacity: 0;
   visibility: hidden;
   transition:
-    opacity 600ms var(--ease-out),
-    visibility 0s linear 600ms;
+    opacity 150ms var(--ease-out),
+    visibility 0s linear 150ms;
 }
 .no-loader .bl {
   display: none;
+}
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+ .bl {
+   display: none;
+ }
 }
 @keyframes bl-out {
   to {
@@ -526,7 +531,7 @@
    the statue image, so the settle must not touch those. */
 .hero-settle .hero__title,
 .hero-settle .hero__statue-area {
-  animation: hero-settle 900ms var(--ease-out) both;
+  animation: hero-settle 150ms var(--ease-out) both;
 }
 @keyframes hero-settle {
   from {

@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 
 const SEEN = "cj-loader-seen";
-const CAP_MS = 1500; // hard cap from when the loader appears, including the fade
-const FADE_MS = 600; // the loader's fade-out is the hero's fade-in
-const MIN_MS = CAP_MS - FADE_MS; // 900ms on screen at least, so it registers
+const CAP_MS = 600; // hard cap, including the fade
+const FADE_MS = 150; // fast handoff between loader and settled hero
+const MIN_MS = 300; // enough to register; not enough to obscure the LCP
 const PCT_AFTER_MS = 400; // the percentage only shows when loading is actually slow
 
 // Replaces the HeatmapLogo loader: no WebGL, no extra download during the first
@@ -27,7 +27,7 @@ export function BrandLoader() {
       sessionStorage.setItem(SEEN, "1");
     } catch {}
     if (seen) {
-      setGone(true);
+      window.setTimeout(() => setGone(true), 0);
       return;
     }
 
@@ -41,7 +41,7 @@ export function BrandLoader() {
       window.setTimeout(() => setGone(true), FADE_MS);
     };
 
-    const imgs = Array.from(document.querySelectorAll<HTMLImageElement>("[data-hero] img"));
+    const imgs = Array.from(document.querySelectorAll<HTMLImageElement>(".hero__statue"));
     const tasks: Promise<unknown>[] = [
       document.fonts.ready,
       ...imgs.map((img) =>

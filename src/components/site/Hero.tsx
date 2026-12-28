@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { firm } from "@/content/site";
 import { HeroParallax } from "./HeroParallax";
 
@@ -10,17 +9,15 @@ export function Hero() {
       <div className="hero__glow" aria-hidden="true" />
 
       <div className="hero__clouds-back" aria-hidden="true">
-        <Image
+        <img
           data-speed="45"
           src="/hero/clouds-back.webp"
           alt=""
           width={1920}
           height={717}
-          // Lighthouse (mobile) found this the LCP element: lazy, and fetched at
-          // 3840px. It is soft (55%, masked), so a smaller file looks the same.
-          sizes="(max-width: 767px) 160vw, 110vw"
-          quality={55}
           loading="eager"
+          decoding="async"
+          fetchPriority="low"
         />
       </div>
 
@@ -40,45 +37,48 @@ export function Hero() {
       </div>
 
       <div className="hero__statue-area" aria-hidden="true">
-        <Image
-          data-speed="25"
-          className="hero__statue"
-          src="/hero/lady-justice-gold.webp"
-          alt=""
-          width={1140}
-          height={2560}
-          sizes="(max-width: 767px) 55vw, 25vw"
-          preload
-          fetchPriority="high"
-          // 60 (was 80): a smaller LCP download on phones, no visible difference
-          // at this size on a dark ground (Lighthouse mobile, LCP work).
-          quality={60}
-        />
+        <picture>
+          <source
+            media="(max-width: 767px)"
+            srcSet="/hero/lady-justice-mobile-384.webp 384w"
+            sizes="55vw"
+          />
+          <img
+            data-speed="25"
+            className="hero__statue"
+            src="/hero/lady-justice-gold.webp"
+            alt=""
+            width={1140}
+            height={2560}
+            fetchPriority="high"
+            decoding="sync"
+          />
+        </picture>
       </div>
 
       <div className="hero__clouds-front" aria-hidden="true">
-        <Image
+        <img
           data-speed="-10"
           src="/hero/clouds-front.webp"
           alt=""
           width={2576}
           height={986}
-          sizes="(max-width: 767px) 180vw, 120vw"
-          quality={60}
           loading="eager"
+          decoding="async"
+          fetchPriority="low"
         />
         {/* Patch: the same image shifted 25% left, masked to a soft oval, so
             solid cloud covers the dark-rimmed holes that sit behind her hips. */}
-        <Image
+        <img
           data-speed="-10"
           className="hero__clouds-patch"
           src="/hero/clouds-front.webp"
           alt=""
           width={2576}
           height={986}
-          sizes="(max-width: 767px) 180vw, 120vw"
-          quality={60}
           loading="eager"
+          decoding="async"
+          fetchPriority="low"
         />
       </div>
 
