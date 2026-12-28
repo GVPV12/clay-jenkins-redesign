@@ -1,0 +1,612 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* ------------------------------------------------------------------
+   Tokens. Defined once; everything else reads from here.
+   ------------------------------------------------------------------ */
+:root {
+  --ink: #0a0a0a;
+  --ink-2: #131313;
+  --gold: #ecac0a;
+  --gold-deep: #6b4a05;
+  --bone: #f4efe6;
+  --mute: #a89f90;
+  --line: rgb(244 239 230 / 0.14);
+
+  /* spacing scale */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 20px;
+  --s5: 32px;
+  --s6: 52px;
+  --s7: 84px;
+  --s8: 136px;
+
+  /* type scale */
+  --t-small: 16px;
+  --t-body: 17px;
+  --t-lead: clamp(18px, 1.2vw + 12px, 22px);
+  --t-h3: clamp(24px, 1.6vw + 16px, 34px);
+  --t-h2: clamp(40px, 5vw + 12px, 96px);
+  --t-display: clamp(56px, 9vw, 168px);
+
+  --gutter: var(--s4);
+  --max: 1328px;
+
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1); /* power3.out */
+  --ui: 200ms;
+
+  /* shadcn variables mapped onto ours, so no component keeps its defaults */
+  --background: var(--ink);
+  --foreground: var(--bone);
+  --card: var(--ink-2);
+  --card-foreground: var(--bone);
+  --popover: var(--ink-2);
+  --popover-foreground: var(--bone);
+  --primary: var(--gold);
+  --primary-foreground: var(--ink);
+  --secondary: var(--ink-2);
+  --secondary-foreground: var(--bone);
+  --muted: var(--ink-2);
+  --muted-foreground: var(--mute);
+  --accent: var(--ink-2);
+  --accent-foreground: var(--bone);
+  --destructive: #e2a23b;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--gold);
+  --radius: 2px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: var(--s5);
+  }
+}
+@media (min-width: 1200px) {
+  :root {
+    --gutter: var(--s6);
+  }
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-bone: var(--bone);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-bodoni), "Didot", "Bodoni 72", serif;
+  --font-heading: var(--font-bodoni), "Didot", "Bodoni 72", serif;
+
+  --spacing-s1: var(--s1);
+  --spacing-s2: var(--s2);
+  --spacing-s3: var(--s3);
+  --spacing-s4: var(--s4);
+  --spacing-s5: var(--s5);
+  --spacing-s6: var(--s6);
+  --spacing-s7: var(--s7);
+  --spacing-s8: var(--s8);
+
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    background: var(--ink);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--ink);
+    color: var(--bone);
+    /* next/font variables directly: @theme inline does not emit --font-* at runtime */
+    font-family: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--t-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  .serif {
+    font-family: var(--font-bodoni), "Didot", "Bodoni 72", Georgia, serif;
+    font-weight: 500;
+    font-optical-sizing: none;
+    font-variation-settings: "opsz" 30;
+    color: var(--bone);
+    letter-spacing: 0;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  img {
+    max-width: none;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------
+   Buttons
+   ------------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 var(--s5);
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  transition:
+    background-color var(--ui) var(--ease-out),
+    border-color var(--ui) var(--ease-out),
+    color var(--ui) var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-gold {
+  background: var(--gold);
+  color: var(--ink);
+}
+.btn-gold:hover {
+  background: #f6bd2a;
+}
+.btn-line {
+  border: 1px solid rgb(244 239 230 / 0.55);
+  color: var(--bone);
+  background: rgb(10 10 10 / 0.35);
+}
+.btn-line:hover {
+  border-color: var(--bone);
+  background: rgb(10 10 10 / 0.6);
+}
+
+/* ------------------------------------------------------------------
+   Header
+   ------------------------------------------------------------------ */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--gutter);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 250ms var(--ease-out),
+    border-color 250ms var(--ease-out);
+}
+.site-header[data-scrolled="true"] {
+  background: var(--ink);
+  border-bottom-color: var(--line);
+}
+.site-header__logo img {
+  display: block;
+  height: 30px;
+  width: auto;
+}
+.site-header__right {
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+}
+.site-header__phone {
+  display: none;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: var(--s3) 0;
+}
+.site-header__phone:hover {
+  color: var(--gold);
+}
+@media (min-width: 768px) {
+  .site-header {
+    height: 88px;
+  }
+  .site-header__logo img {
+    height: 36px;
+  }
+  .site-header__phone {
+    display: inline-block;
+  }
+}
+
+/* The menu button: two 2px lines in a 32px box. */
+.menu-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin-right: -6px;
+  display: grid;
+  place-items: center;
+  color: var(--bone);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.menu-btn__box {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+}
+.menu-btn__line {
+  position: absolute;
+  left: 0;
+  width: 32px;
+  height: 2px;
+  overflow: hidden;
+}
+.menu-btn__line:nth-child(1) {
+  top: 11px;
+}
+.menu-btn__line:nth-child(2) {
+  top: 19px;
+}
+.menu-btn__line::before,
+.menu-btn__line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transition: transform 400ms var(--ease-out);
+}
+.menu-btn__line::after {
+  transform: translateX(-101%);
+}
+@media (hover: hover) {
+  .menu-btn:hover .menu-btn__line::before {
+    transform: translateX(101%);
+  }
+  .menu-btn:hover .menu-btn__line::after {
+    transform: translateX(0);
+  }
+  .menu-btn:hover .menu-btn__line:nth-child(2)::before,
+  .menu-btn:hover .menu-btn__line:nth-child(2)::after {
+    transition-delay: 70ms;
+  }
+}
+.menu-btn__line {
+  transition:
+    transform 300ms var(--ease-out),
+    top 300ms var(--ease-out);
+}
+.menu-btn[aria-expanded="true"] .menu-btn__line {
+  top: 15px;
+}
+.menu-btn[aria-expanded="true"] .menu-btn__line:nth-child(1) {
+  transform: rotate(45deg);
+}
+.menu-btn[aria-expanded="true"] .menu-btn__line:nth-child(2) {
+  transform: rotate(-45deg);
+}
+.menu-btn[aria-expanded="true"] .menu-btn__box {
+  overflow: visible;
+}
+
+/* ------------------------------------------------------------------
+   Hero
+   Phone first: one column, statue between the who-line and the trust line.
+   Desktop: "since" and "1948" split by a 27vw gap that holds the statue.
+   Parallax moves each layer by a share of its OWN height, so the statue
+   (>= 2.4x the heading's height) always travels at least as far as the
+   heading and can never slide over a letter.
+   ------------------------------------------------------------------ */
+.hero {
+  --fs: clamp(38px, 12.6vw, 64px);
+  --head-h: calc(2 * var(--fs) + 64px); /* h1 (2 lines at 1.0) + who-line */
+  /* >= 2.75x the heading block (parallax safety), and ~72% of the screen
+     width as in the phone reference, which also keeps the base below the fold */
+  --statue-h: max(calc(var(--head-h) * 2.75), 162vw);
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  padding-top: 84px;
+}
+.hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(60% 55% at 50% 48%, #3a2708 0, #150f06 45%, #0a0a0a 75%);
+}
+.hero__clouds-back {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 4%;
+  width: 320vw;
+  margin-left: -160vw;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.hero__clouds-front {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: -14%;
+  width: 300vw;
+  margin-left: -150vw;
+  pointer-events: none;
+  filter: brightness(0.74);
+}
+.hero__clouds-back img,
+.hero__clouds-front img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Holes in the cloud art sit at ~47-60% x, 30-43% y. The patch is shifted
+   -25%, so that spot is at 78.5% of the patch's own box. */
+.hero__clouds-front img.hero__clouds-patch {
+  position: absolute;
+  top: 0;
+  left: -25%;
+  -webkit-mask-image: radial-gradient(ellipse 12% 11% at 78.5% 37%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 12% 11% at 78.5% 37%, #000 55%, transparent 100%);
+}
+.hero__fade {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgb(10 10 10 / 0) 50%,
+    rgb(10 10 10 / 0.55) 72%,
+    rgb(10 10 10 / 0.92) 90%,
+    #0a0a0a 100%
+  );
+}
+
+.hero__head {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 var(--gutter);
+}
+.hero__title {
+  font-size: var(--fs);
+  line-height: 1; /* Bodoni's descenders need it: "you" must clear "1948" */
+  margin: 0;
+}
+.hero__title .t-line {
+  display: block;
+  white-space: nowrap;
+}
+.hero__title .t-desk {
+  display: none;
+}
+.hero__who {
+  margin: var(--s3) auto 0;
+  max-width: 17em;
+  text-wrap: balance;
+  font-size: var(--t-body);
+  line-height: 1.4;
+  color: var(--bone);
+}
+.hero__who--desk {
+  display: none;
+}
+
+.hero__statue-area {
+  position: relative;
+  z-index: 3;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.hero__statue {
+  position: absolute;
+  top: var(--s2);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  height: var(--statue-h);
+  width: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero__foot {
+  position: relative;
+  z-index: 6;
+  padding: var(--s4) var(--gutter) calc(var(--s4) + env(safe-area-inset-bottom));
+  display: grid;
+  gap: var(--s4);
+}
+.hero__trust {
+  text-align: center;
+  display: grid;
+  gap: var(--s1);
+  font-size: var(--t-body);
+  line-height: 1.4;
+}
+.hero__rating .star {
+  color: var(--gold);
+  margin-right: 0.3em;
+}
+.hero__actions {
+  display: grid;
+  gap: var(--s3);
+}
+.hero__actions .btn {
+  width: 100%;
+}
+.hero__actions .hero__nowin {
+  display: none;
+}
+
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  .hero {
+    --fs: min(9.8vw, 16.5svh);
+    --lh: 1.08; /* the "y" of "you" must clear the "9" of "1948" */
+    --head-h: calc(2 * var(--lh) * var(--fs));
+    /* statue travel .25 x 5.2fs = 1.3fs >= heading travel .6 x 2.16fs = 1.296fs */
+    --statue-h: calc(var(--fs) * 5.2);
+    --top: max(96px, 11svh);
+    display: block;
+    padding-top: 0;
+    min-height: 600px;
+  }
+  /* Clouds sit low so line two stays clear and the glow shows behind her. */
+  .hero__clouds-back {
+    width: 150vw;
+    margin-left: -75vw;
+    bottom: -12%;
+  }
+  .hero__clouds-front {
+    width: 140vw;
+    margin-left: -70vw;
+    bottom: -25%;
+  }
+  .hero__head {
+    position: absolute;
+    top: var(--top);
+    left: 0;
+    right: 0;
+    padding: 0;
+  }
+  .hero__title {
+    line-height: var(--lh);
+  }
+  .hero__title .t-desk {
+    display: inline;
+  }
+  .hero__title .t-phone {
+    display: none;
+  }
+  .hero__title .t-2 {
+    display: grid;
+    grid-template-columns: 1fr 27vw 1fr;
+  }
+  .hero__title .t-since {
+    text-align: right;
+  }
+  .hero__title .t-year {
+    text-align: left;
+  }
+  .hero__who--phone {
+    display: none;
+  }
+  .hero__who--desk {
+    display: block;
+    margin: 0;
+    max-width: 15em;
+    font-size: var(--t-lead);
+  }
+  .hero__statue-area {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--top) + var(--fs) * var(--lh) * 1.06);
+    height: var(--statue-h);
+  }
+  .hero__statue {
+    top: 0;
+  }
+  .hero__foot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0 var(--gutter) var(--s6);
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: var(--s5);
+  }
+  .hero__trust {
+    text-align: left;
+    gap: var(--s4);
+  }
+  .hero__trust .hero__nowin {
+    display: none;
+  }
+  .hero__actions {
+    width: 290px;
+  }
+  .hero__actions .hero__nowin {
+    display: block;
+    font-size: var(--t-lead);
+    margin-bottom: var(--s1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
