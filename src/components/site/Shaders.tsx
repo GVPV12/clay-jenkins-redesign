@@ -21,8 +21,11 @@ export function ShaderPreload() {
       loadHourglass();
       loadArc();
     };
-    const idle = (cb: () => void) =>
-      "requestIdleCallback" in window ? window.requestIdleCallback(cb, { timeout: 2500 }) : window.setTimeout(cb, 1200);
+    // typeof, not `in`: after an `in` test TypeScript narrows the else-branch window to never.
+    const idle = (cb: () => void) => {
+      if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(cb, { timeout: 2500 });
+      else window.setTimeout(cb, 1200);
+    };
     if (document.readyState === "complete") idle(run);
     else window.addEventListener("load", () => idle(run), { once: true });
   }, []);
