@@ -97,18 +97,30 @@ export default function ReviewCarousel({ items, buttonCount = 7, buttonSize = 52
         }
     };
 
-    // Swipe on the review panel: 40px horizontal travel moves one step.
-    const swipe = useRef<{ x: number; y: number } | null>(null);
+    // Drag or swipe the review (mouse, pen or finger): it follows the pointer,
+    // and past 60px it moves one step; otherwise it springs back.
+    const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
+    const [drag, setDrag] = useState(0);
     const onDown = (e: PointerEvent) => {
-        swipe.current = { x: e.clientX, y: e.clientY };
+        if (e.button !== 0) return;
+        swipe.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+        (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    };
+    const onMove = (e: PointerEvent) => {
+        const s = swipe.current;
+        if (!s || s.id !== e.pointerId) return;
+        const dx = e.clientX - s.x;
+        if (Math.abs(dx) > Math.abs(e.clientY - s.y)) setDrag(Math.max(-120, Math.min(120, dx)));
     };
     const onUp = (e: PointerEvent) => {
         const s = swipe.current;
         swipe.current = null;
+        setDrag(0);
         if (!s) return;
         const dx = e.clientX - s.x;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - s.y)) select(modIdx(active + (dx < 0 ? 1 : -1), M));
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(e.clientY - s.y)) select(modIdx(active + (dx < 0 ? 1 : -1), M));
     };
+    const go = (d: number) => select(modIdx(active + d, M));
 
     const center = Math.round(pos);
     const renderItems: number[] = [];
@@ -150,7 +162,19 @@ export default function ReviewCarousel({ items, buttonCount = 7, buttonSize = 52
     return (
         <MotionConfig reducedMotion="user">
             <div className="rc" role="group" aria-roledescription="carousel" aria-label="Client reviews" onKeyDown={onKey}>
-                <div className="rc__panel" onPointerDown={onDown} onPointerUp={onUp}>
+                <div className="rc__stage">
+                <button type="button" className="rc__arrow rc__arrow--prev" aria-label="Previous review" onClick={() => go(-1)}>
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+                </button>
+                <div
+                    className="rc__panel"
+                    data-dragging={drag !== 0 || undefined}
+                    style={{ transform: drag ? `translateX(${drag * 0.6}px)` : undefined }}
+                    onPointerDown={onDown}
+                    onPointerMove={onMove}
+                    onPointerUp={onUp}
+                    onPointerCancel={onUp}
+                >
                     {/* Every review, invisible, in one grid cell: the panel takes the
                         height of the longest one, so nothing jumps when it changes. */}
                     {items.map((it, i) => (
@@ -176,6 +200,10 @@ export default function ReviewCarousel({ items, buttonCount = 7, buttonSize = 52
                             </motion.figure>
                         </AnimatePresence>
                     </div>
+                </div>
+                <button type="button" className="rc__arrow rc__arrow--next" aria-label="Next review" onClick={() => go(1)}>
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+                </button>
                 </div>
 
                 <div className="rc__strip" style={{ height: stripHeight }}>

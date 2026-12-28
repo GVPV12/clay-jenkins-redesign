@@ -235,6 +235,19 @@ async function carouselSet(sizeKey, label) {
   console.log(`[carousel ${label}] start ${JSON.stringify(a)}`);
   console.log(`[carousel ${label}] after ArrowRight ${JSON.stringify(b)}`);
   console.log(`[carousel ${label}] after ArrowLeft ${JSON.stringify(c)}`);
+  await page.locator(".rc__arrow--next").click();
+  await page.waitForTimeout(700);
+  console.log(`[carousel ${label}] after next arrow ${JSON.stringify(await read())}`);
+  await page.locator(".rc__arrow--prev").click();
+  await page.waitForTimeout(700);
+  console.log(`[carousel ${label}] after prev arrow ${JSON.stringify(await read())}`);
+  const box = await page.locator(".rc__panel").boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 - 160, box.y + box.height / 2, { steps: 8 });
+  await page.mouse.up();
+  await page.waitForTimeout(700);
+  console.log(`[carousel ${label}] after dragging left ${JSON.stringify(await read())}`);
   await page.locator("#testimonials").screenshot({ path: `${outDir}/${label}-testimonials.png` });
   await ctx.close();
 }

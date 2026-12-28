@@ -464,6 +464,12 @@
   margin-left: -160vw;
   opacity: 0.55;
   pointer-events: none;
+  /* Screen keeps only the light: the dark rims and grey wisps in the art
+     (visible beside "1948") drop out. The top edge fades in, soft as a 0%
+     hardness eraser, instead of ending on a cut-out line. */
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.35) 16%, #000 42%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.35) 16%, #000 42%);
 }
 .hero__clouds-front {
   position: absolute;
@@ -473,7 +479,11 @@
   width: 300vw;
   margin-left: -150vw;
   pointer-events: none;
-  filter: brightness(0.74);
+  /* blur(.5px) takes the hard edge off the cut-out; the mask feathers the
+     whole upper edge (0% hardness) so no rim or line shows against the dark. */
+  filter: brightness(0.74) blur(0.5px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 2%, rgb(0 0 0 / 0.25) 14%, rgb(0 0 0 / 0.8) 30%, #000 44%);
+  mask-image: linear-gradient(to bottom, transparent 2%, rgb(0 0 0 / 0.25) 14%, rgb(0 0 0 / 0.8) 30%, #000 44%);
 }
 .hero__clouds-back img,
 .hero__clouds-front img {
@@ -869,8 +879,9 @@ section[id] {
 .res__title {
   font-size: var(--t-h3);
   line-height: 1.15;
-  margin: 0;
+  margin: 0 auto;
   max-width: 16em;
+  text-align: center;
 }
 .res__top {
   margin-top: var(--s5);
@@ -883,6 +894,7 @@ section[id] {
   font-weight: 500;
   font-variation-settings: "opsz" 30;
   font-size: clamp(52px, 15.4vw, 272px);
+  text-align: center;
   line-height: 0.95;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -938,9 +950,29 @@ section[id] {
   max-width: 40em;
 }
 .res__note {
-  margin: var(--s5) 0 0;
+  margin: var(--s5) auto 0;
   max-width: 40em;
   color: var(--mute);
+}
+/* Everything under the hero figure is centred. */
+.res__top-meta,
+.res__row,
+.res__note {
+  text-align: center;
+}
+.res__top-meta {
+  margin-left: auto;
+  margin-right: auto;
+}
+.res__row {
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+.res__row-type {
+  align-self: auto;
+}
+.res__row-desc {
+  margin: 0 auto;
 }
 @media (min-width: 900px) {
   .res {
@@ -952,16 +984,17 @@ section[id] {
   }
   .res__top-meta {
     display: flex;
+    justify-content: center;
     align-items: baseline;
     gap: var(--s4);
     max-width: 44em;
-    margin-left: 0.06em;
   }
   .res__top-meta .res__desc {
     margin: 0;
   }
   .res__row {
     grid-template-columns: minmax(0, 3fr) minmax(0, 1.2fr) minmax(0, 5fr);
+    justify-items: center;
     align-items: baseline;
     gap: var(--s5);
     padding: var(--s5) 0;
@@ -1377,6 +1410,54 @@ section[id] {
 }
 .rc__sizer {
   visibility: hidden;
+}
+/* Arrows either side of the review; the panel can be dragged or swiped. */
+.rc__stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 46rem) 48px;
+  justify-content: center;
+  align-items: center;
+  gap: var(--s5);
+}
+.rc__stage .rc__panel {
+  margin: 0;
+  cursor: grab;
+  transition: transform 300ms var(--ease-out);
+}
+.rc__stage .rc__panel[data-dragging] {
+  cursor: grabbing;
+  transition: none;
+}
+.rc__arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--bone);
+  border: 1px solid rgb(244 239 230 / 0.35);
+  cursor: pointer;
+  transition:
+    border-color var(--ui) var(--ease-out),
+    color var(--ui) var(--ease-out);
+}
+.rc__arrow:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+@media (max-width: 767px) {
+  /* Phones: the arrows sit at the edges, the review keeps clear of them. */
+  .rc__stage {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: var(--s2);
+    margin: 0 calc(var(--gutter) * -0.5);
+  }
+  .rc__arrow {
+    width: 44px;
+    height: 44px;
+  }
 }
 .rc__live {
   display: grid;

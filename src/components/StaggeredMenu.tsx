@@ -601,7 +601,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 .sm-scope .sm-panel-title { margin: 0; font-size: 1rem; font-weight: 600; color: #fff; text-transform: uppercase; }
 .sm-scope .sm-panel-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--line, rgb(244 239 230 / .14)); }
 .sm-scope .sm-panel-itemWrap { border-bottom: 1px solid var(--line, rgb(244 239 230 / .14)); }
-.sm-scope .sm-panel-item { position: relative; display: flex; align-items: center; min-height: 64px; width: 100%; padding: 8px 0; color: var(--bone, #F4EFE6); font-family: var(--font-bodoni), Georgia, serif; font-weight: 500; font-variation-settings: "opsz" 30; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05; letter-spacing: 0; cursor: pointer; transition: color 0.2s; text-decoration: none; }
+.sm-scope .sm-panel-item { position: relative; display: flex; align-items: center; min-height: 56px; width: 100%; padding: 8px 0; color: var(--bone, #F4EFE6); font-family: var(--font-bodoni), Georgia, serif; font-weight: 500; font-variation-settings: "opsz" 30; font-size: clamp(26px, 2.8vw, 36px); line-height: 1.1; letter-spacing: 0; cursor: pointer; transition: color 0.2s; text-decoration: none; }
 .sm-scope .sm-panel-itemLabel { display: inline-block; will-change: transform; transform-origin: 50% 100%; }
 .sm-scope .sm-panel-item:hover, .sm-scope .sm-panel-item:focus-visible { color: var(--sm-accent, #ECAC0A); }
 .sm-scope .sm-panel-list[data-numbering] { counter-reset: smItem; }
