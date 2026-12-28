@@ -131,15 +131,16 @@ export function Loader() {
         <div className="loader__halo">
           <HeatmapLogo
             image="/logo-mark.svg"
-            glow={0.8}
+            // 0.8 (the brief) let the glow swallow the mark once it is heated
+            // itself; 0.3 keeps a soft halo while the mark stays readable.
+            glow={0.3}
             // The brief says "transparent"; the shader rejects that keyword
             // ("Unsupported color format") and paints grey. Same value as hex:
             background="#00000000"
-            // Grecia: keep the logo's own colours. The ramp stays around the mark's
-            // gold #ECAC0A (deep gold at the cool end, a lighter gold at the hot
-            // end, never near-black or near-white), so the heated mark still
-            // reads as the brand mark.
-            colors={["#6B4A05", "#C48E08", "#ECAC0A", "#ECAC0A", "#F4BF3A"]}
+            // Grecia: keep the logo's own colours. Chosen from six variants side by
+            // side (proof/loader/halo-variants.png, "F"): golds only, so even the
+            // coolest part of the mark stays gold and the column and CJ read clearly.
+            colors={["#B47F08", "#ECAC0A", "#ECAC0A", "#F4BF3A", "#FFD667"]}
             className="h-full w-full"
           />
         </div>

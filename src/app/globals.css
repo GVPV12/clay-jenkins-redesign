@@ -406,10 +406,10 @@
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    rgb(255 214 103 / 0.55) 0%,
-    rgb(236 172 10 / 0.42) 30%,
-    rgb(180 127 8 / 0.25) 55%,
-    rgb(107 74 5 / 0.12) 75%,
+    rgb(236 172 10 / 0.26) 0%,
+    rgb(180 127 8 / 0.18) 35%,
+    rgb(107 74 5 / 0.1) 60%,
+    rgb(58 39 8 / 0.05) 80%,
     rgb(42 28 2 / 0) 100%
   );
   filter: blur(6px);
