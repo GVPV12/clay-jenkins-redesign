@@ -504,6 +504,26 @@
   mix-blend-mode: screen;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.35) 16%, #000 42%);
   mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.35) 16%, #000 42%);
+  animation: clouds-in 800ms var(--ease-out) 150ms both;
+}
+@keyframes clouds-in {
+  from {
+    opacity: 0;
+  }
+}
+/* Phones: Lighthouse found the back clouds to be the LCP element (largest
+   painted area). Confined to the lower band of the hero, their visible area
+   is smaller than the statue's, so the preloaded statue becomes the LCP. */
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .hero__clouds-back {
+    height: 36svh;
+    overflow: hidden;
+  }
+  .hero__clouds-back img {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+  }
 }
 .hero__clouds-front {
   position: absolute;
