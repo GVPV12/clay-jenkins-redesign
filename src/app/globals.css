@@ -363,7 +363,7 @@
   justify-items: center;
   gap: var(--s4);
   background: var(--ink);
-  animation: loader-out 300ms var(--ease-out) 1200ms forwards;
+  animation: loader-out 300ms var(--ease-out) 1200ms forwards; /* hard cap 1.5s, even without JS */
 }
 .loader.is-done {
   opacity: 0;
@@ -397,11 +397,40 @@
 .loader__halo {
   position: absolute;
   inset: 0;
+  animation: fx-in 400ms var(--ease-out) both; /* the shader fades in over the CSS glow */
 }
+/* CSS halo: the brief's heat ramp as a soft glow, visible from the first frame. */
+.loader__glow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 214 103 / 0.55) 0%,
+    rgb(236 172 10 / 0.42) 30%,
+    rgb(180 127 8 / 0.25) 55%,
+    rgb(107 74 5 / 0.12) 75%,
+    rgb(42 28 2 / 0) 100%
+  );
+  filter: blur(6px);
+}
+/* Loader only (Grecia's exception): the shader draws the heated mark itself,
+   so the original mark sits underneath as a fallback and fades out when the
+   shader is ready. Everywhere else the logo stays untouched. */
 .loader__logo {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   width: 136px;
   height: auto;
+  transition: opacity 300ms var(--ease-out);
+}
+.loader__logo[data-hidden] {
+  opacity: 0;
+}
+.loader__halo {
+  z-index: 1;
 }
 .loader__pct {
   margin: 0;
@@ -413,6 +442,11 @@
   color: var(--bone);
   min-width: 4ch;
   text-align: center;
+  opacity: 0; /* only shown when loading is actually slow */
+  transition: opacity 200ms var(--ease-out);
+}
+.loader__pct[data-show] {
+  opacity: 1;
 }
 
 /* StaggeredMenu: its fixed full-screen wrapper must never catch clicks;

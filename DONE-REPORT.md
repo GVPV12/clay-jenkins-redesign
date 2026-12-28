@@ -31,11 +31,11 @@ Every line starts as ❌. It becomes ✅ only after checking it on the live link
 | ✅ | No invented results, reviews, awards or numbers | No fact on the page comes from anywhere but `CONTENT.md`. The team photo is not labelled, and nobody but Clay Jenkins and Stephen Daniel is named. |
 | ✅ | No AI people, no stock photos posing as lawyers | The only photos of people are the firm's team photo and the two bio photos, downloaded from clayjenkins.com. The OriginKit carousel's default stock portraits were removed. |
 | ✅ | Black and gold | Code search for the library defaults `FF6800`, `FF0000`, `FF4FD8`, `3A0B3F`, `2FD3F2`, `7B61FF`, `5227FF`, `B497CF`: none left in `src/`. Every component's colour props are set to the tokens. |
-| ✅ | Logo as it is | The header and footer use the original `logo.webp` (36px tall on desktop, 30px on phone, so never above 40px). The loader and favicon use `logo-mark.svg`, unedited and untinted. The menu component's logo inversion was removed. |
+| ✅ | Logo as it is | The header and footer use the original `logo.webp` (36px tall on desktop, 30px on phone, so never above 40px). The favicon is `logo-mark.svg`, unedited. The menu component's logo inversion was removed. **One exception, Grecia's decision (2026-12-28):** in the loader only, the HeatmapLogo shows its full effect, the mark itself heated in the gold ramp, instead of a halo behind the untouched mark. The original mark sits underneath as a fallback until the shader is ready. At Grecia's request the heat ramp stays in the logo's own gold (`#6B4A05`, `#C48E08`, `#ECAC0A`, `#ECAC0A`, `#F4BF3A`) instead of the brief's wider `#2A1C02`…`#FFD667`, so the heated mark still reads as the brand mark. `CLAUDE.md` was left unchanged on purpose. |
 | ❌ | Looked at by me on a phone and a desktop (only Grecia can confirm) | Only Grecia can confirm. |
 | ❌ | No console errors | Locally (`next start` and `next dev`) there are none. On the live site every page load logs React error #418 (hydration mismatch). Cause, found by diffing the served HTML against a local build: Netlify injects an HTML comment ("This site is hosted on Netlify…") into `<head>`. Grecia turned the notice off in Netlify, but on 2026-12-28 the newest deploy still served the comment. A "Clear cache and deploy" may be needed. The page still works, because React rebuilds the affected part, but the loader restarts once when that happens. |
 | ✅ | `pnpm build` passes | Passes on every checkpoint, locally and on Netlify. |
-| ❌ | `pnpm build` passes without `kit/` | Not run. The site never imports from `kit/` (assets were copied into `public/`), and `kit/` is in `.gitignore`. The rename-and-build test from the brief was not done. |
+| ✅ | `pnpm build` passes without `kit/` | Local test (it cannot run on the live link): `kit/` renamed, `pnpm build` passed, `kit/` restored. `git ls-files kit` returns nothing, so the folder is not in the repository. |
 | ❌ | Mobile LCP under 2.5s, CLS under 0.05, Lighthouse accessibility 95+ | Not measured. |
 
 ## No default AI design, checked against the live screenshots
@@ -61,7 +61,7 @@ Every line starts as ❌. It becomes ✅ only after checking it on the live link
 - Clear the Netlify-injected comment (redeploy with cache cleared) and re-check the console on the live link.
 - Run the `kit/` rename build test, and Lighthouse on a mobile profile for LCP, CLS and accessibility.
 - The two-lawyers sentence starts at the brief's dim `#4A443A`, which fails contrast until scrolling lights each word. If JavaScript never loads, it stays dim.
-- The halo behind the loader often has no time to draw on fast connections. The loader leaves first, which is the intended trade-off with the 1.5s cap.
+- The loader now stays at least 1s and leaves by 1.5s, counted from when it appears (Grecia asked for a minimum so it can be seen; the brief's 1.5s cap is kept). While Netlify still injects its comment, React rebuilds the page once and the loader can restart.
 - OriginKit sources are in the public repository. Grecia decided that their terms allow a modified, integrated implementation. I could not find their licence page to confirm it.
 
 ## Five design decisions and why
