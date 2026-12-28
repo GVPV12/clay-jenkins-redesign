@@ -1,5 +1,6 @@
 import { firm } from "@/content/site";
 import { HeroParallax } from "./HeroParallax";
+import { ProgressiveStatue } from "./ProgressiveStatue";
 
 const who = "Personal injury lawyers in Waxahachie, Ellis County";
 
@@ -37,30 +38,7 @@ export function Hero() {
       </div>
 
       <div className="hero__statue-area" aria-hidden="true">
-        <picture>
-          <source
-            media="(max-width: 767px)"
-            srcSet="/hero/lady-justice-mobile-384.avif 384w"
-            sizes="55vw"
-            type="image/avif"
-          />
-          <source
-            media="(max-width: 767px)"
-            srcSet="/hero/lady-justice-mobile-384.webp 384w"
-            sizes="55vw"
-            type="image/webp"
-          />
-          <img
-            data-speed="25"
-            className="hero__statue"
-            src="/hero/lady-justice-gold.webp"
-            alt=""
-            width={1140}
-            height={2560}
-            fetchPriority="high"
-            decoding="sync"
-          />
-        </picture>
+        <ProgressiveStatue />
       </div>
 
       <div className="hero__clouds-front" aria-hidden="true">
