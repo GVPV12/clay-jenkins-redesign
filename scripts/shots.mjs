@@ -146,7 +146,7 @@ async function loaderSet(sizeKey, label) {
   for (const ms of [250, 900, 1700]) {
     await page.waitForTimeout(Math.max(0, ms - (Date.now() - t0)));
     const state = await page.evaluate(() => {
-      const el = document.querySelector(".loader");
+      const el = document.querySelector(".bl");
       if (!el) return "removed";
       const cs = getComputedStyle(el);
       return `opacity ${cs.opacity}, visibility ${cs.visibility}, text "${el.textContent?.trim()}"`;
@@ -313,8 +313,6 @@ if (set === "effects") {
 } else if (set === "loader") {
   await loaderSet("phone", "phone");
   await loaderSet("desktop", "desktop");
-  await haloSet("phone", "phone");
-  await haloSet("desktop", "desktop");
 } else if (set === "menu") {
   await menuSet("phone", "phone");
   await menuSet("desktop", "desktop");

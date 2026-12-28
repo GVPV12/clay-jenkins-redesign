@@ -1,7 +1,7 @@
 import { CallBar } from "@/components/site/CallBar";
 import { Contact } from "@/components/site/Contact";
 import { Hero } from "@/components/site/Hero";
-import { Loader } from "@/components/site/Loader";
+import { BrandLoader } from "@/components/site/BrandLoader";
 import { NoWinNoFee } from "@/components/site/NoWinNoFee";
 import { People } from "@/components/site/People";
 import { PracticeAreas } from "@/components/site/PracticeAreas";
@@ -32,7 +32,7 @@ export default function Home() {
       <CallBar />
       <SmoothScroll />
       <ShaderPreload />
-      <Loader />
+      <BrandLoader />
     </>
   );
 }

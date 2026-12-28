@@ -449,6 +449,91 @@
   opacity: 1;
 }
 
+/* ------------------------------------------------------------------
+   Brand loader: the original mark fades in, a gold hairline fills with real
+   progress, the loader fades out (0.6s) as the hero settles. 1.5s cap in CSS.
+   ------------------------------------------------------------------ */
+.bl {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--s4);
+  background: var(--ink);
+  animation: bl-out 600ms var(--ease-out) 900ms forwards; /* hard cap, even without JS */
+}
+.bl.is-done {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 600ms var(--ease-out),
+    visibility 0s linear 600ms;
+}
+.no-loader .bl {
+  display: none;
+}
+@keyframes bl-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.bl__mark {
+  width: 76px;
+  height: auto;
+  animation: bl-mark-in 500ms var(--ease-out) both;
+}
+@keyframes bl-mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.bl__line {
+  position: relative;
+  width: 132px;
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+  animation: bl-mark-in 500ms var(--ease-out) 120ms both;
+}
+.bl__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform-origin: left center;
+  transition: transform 300ms var(--ease-out);
+}
+.bl__pct {
+  font-family: var(--font-bodoni), Georgia, serif;
+  font-weight: 500;
+  font-variation-settings: "opsz" 30;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 18px;
+  color: var(--mute);
+  min-height: 1.2em;
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+.bl__pct[data-show] {
+  opacity: 1;
+}
+/* As the loader fades, the hero settles: a small move, transform only (opacity
+   stays 1, so nothing is hidden from the LCP measurement). */
+/* Inner elements only: GSAP's parallax owns the transform of .hero__head and
+   the statue image, so the settle must not touch those. */
+.hero-settle .hero__title,
+.hero-settle .hero__statue-area {
+  animation: hero-settle 900ms var(--ease-out) both;
+}
+@keyframes hero-settle {
+  from {
+    transform: translateY(10px) scale(1.01);
+  }
+}
+
 /* StaggeredMenu: its fixed full-screen wrapper must never catch clicks;
    only the panel does (and only while open, via inert when closed). */
 .sm-scope {
