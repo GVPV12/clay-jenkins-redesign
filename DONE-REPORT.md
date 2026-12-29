@@ -5,7 +5,7 @@
 - Claude session: [session.txt](session.txt)
 - Time spent: not tracked to the minute in this session; Grecia to fill in.
 
-Every line starts as ❌. It becomes ✅ only after checking it on the live link, with how it was checked. All live checks below were run with Playwright (`scripts/shots.mjs <set> <url>` and `scripts/check-links.mjs <url>`) against the live URL on 2026-12-28. The screenshots in `proof/` are from that run.
+Every line starts as ❌. It becomes ✅ only after checking it on the live link, with how it was checked. All live checks below were run with Playwright (`scripts/shots.mjs <set> <url>` and `scripts/check-links.mjs <url>`) against the live URL on 2026-12-28. Screenshots under `proof/` were refreshed from the live URL on 2026-12-28.
 
 ## What the brief asks
 

@@ -180,3 +180,14 @@ Nota: el comentario oculto “This site is hosted on Netlify” todavía aparece
 Actualicé también session-export.txt con este intercambio.
 
 ========================================================================
+Turno 15
+
+Usuario:
+veo que en done report los screenshots no estan actualizados, actualizalos y colocalos como estan en el done report
+
+Asistente:
+Actualicé las capturas de pantalla citadas en DONE-REPORT.md desde el sitio publicado de Netlify, conservando las rutas y nombres existentes. Regeneré full, hero, laptop, menu, form, carousel y sections dentro de proof/. Las capturas muestran el sitio actualmente publicado; no publiqué cambios locales.
+
+Revisé visualmente las capturas completas de desktop y móvil, el hero de desktop y el menú del teléfono. Cada conjunto de capturas terminó sin errores de consola. También anoté en DONE-REPORT.md que las capturas se actualizaron el 2026-12-28.
+
+========================================================================
