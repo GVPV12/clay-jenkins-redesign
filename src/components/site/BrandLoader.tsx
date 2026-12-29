@@ -21,6 +21,11 @@ export function BrandLoader() {
   const allLoaded = useRef(false);
 
   useEffect(() => {
+    if (window.matchMedia("(max-width: 767px), (max-aspect-ratio: 1/1)").matches) {
+      setGone(true);
+      return;
+    }
+
     let seen = false;
     try {
       seen = sessionStorage.getItem(SEEN) === "1";
