@@ -15,7 +15,7 @@ export const firm = {
   reviewCount: 54,
   spanish: "We can provide services in Spanish if needed.",
   copyright: "© Copyright 2026 Clay Jenkins & Associates",
-  imageCredits: "All images are official and sourced from Unsplash.",
+  imageCredits: "All images are official. Some are sourced from Unsplash.",
   site: "https://www.clayjenkins.com",
 } as const;
 
