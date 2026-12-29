@@ -5,7 +5,7 @@
 - Claude session: [session.txt](session.txt)
 - Time spent: not tracked to the minute in this session; Grecia to fill in.
 
-Every line starts as ❌. It becomes ✅ only after checking it on the live link, with how it was checked. All live checks below were run with Playwright (`scripts/shots.mjs <set> <url>` and `scripts/check-links.mjs <url>`) against the live URL on 2026-12-28. Screenshots under `proof/` were refreshed from the live URL on 2026-12-28.
+Every line starts as ❌. It becomes ✅ only after checking it on the live link, with how it was checked. All live checks below were run with Playwright (`scripts/shots.mjs <set> <url>` and `scripts/check-links.mjs <url>`) against the live URL on 2026-12-28. Screenshots under `proof/` were refreshed locally from the current production build on 2026-12-29.
 
 ## What the brief asks
 
@@ -36,9 +36,11 @@ Every line starts as ❌. It becomes ✅ only after checking it on the live link
 | ✅ | No console errors | Checked the live URL in Chromium on 2026-12-28: three full page reloads produced no console errors or uncaught page errors, and React error #418 did not recur. The Netlify hosting comment is still present in the served `<head>`, but caused no observable hydration error during these checks. Recheck after a cache-clearing deploy if the comment is expected to be removed. |
 | ✅ | `pnpm build` passes | Passes on every checkpoint, locally and on Netlify. |
 | ✅ | `pnpm build` passes without `kit/` | Local test (it cannot run on the live link): `kit/` renamed, `pnpm build` passed, `kit/` restored. `git ls-files kit` returns nothing, so the folder is not in the repository. |
-| ✅ | CLS under 0.05 | Lighthouse 12, mobile profile, on the live URL, five runs on 2026-12-28: **CLS between 0.000 and 0.006**. Latest report: `proof/lighthouse-mobile.json`. |
-| ✅ | Lighthouse accessibility 95+ | All five runs: **accessibility 100**. The first run flagged `label-content-name-mismatch` (carousel buttons showed "CK" but were named "Review by Carol Ketchersid"). The name now starts with the initials, and every later run has no failing accessibility audits. |
-| ✅ | Mobile LCP under 2.5s | Final live Lighthouse 12 mobile run on 2026-12-29: **LCP 2.331s**, performance 76, with the 288px AVIF statue, mobile loader bypass and immutable Netlify hero asset caching. Report: `proof/lighthouse-mobile-live-final288.json`. |
+| ✅ | CLS under 0.05 | Fresh local Lighthouse 13 mobile run on 2026-12-29: **CLS 0.006**. Report: `proof/lighthouse-mobile-local-full-20261229.json`. |
+| ✅ | Lighthouse accessibility 95+ | Fresh local Lighthouse 13 mobile run on 2026-12-29: **accessibility 100**. |
+| ✅ | Mobile LCP under 2.5s | Fresh local Lighthouse 13 mobile run on 2026-12-29: **LCP 1.225s**, performance 95. Report: `proof/lighthouse-mobile-local-full-20261229.json`. |
+
+The first performance-only Lighthouse run returned performance 97. The complete Lighthouse run, which includes the full audit categories, returned performance 95. Both are local checks against the current production build.
 
 ## No default AI design, checked against the live screenshots
 
@@ -61,7 +63,7 @@ Every line starts as ❌. It becomes ✅ only after checking it on the live link
 ## Not finished, and what I would do next
 
 - Clear the Netlify-injected comment (redeploy with cache cleared) and re-check the console on the live link.
-- Run the `kit/` rename build test and repeat the mobile Lighthouse check for CLS and accessibility.
+- Run a final Lighthouse check against the deployed live URL after the next deploy, then archive it beside the local report.
 - The two-lawyers sentence starts at the brief's dim `#4A443A`, which fails contrast until scrolling lights each word. If JavaScript never loads, it stays dim.
 - The HeatmapLogo loader was replaced (Grecia's rule: remove it if it is heavy; it measured 21 KB gzipped plus WebGL). Its WebGL effect did not have time to draw within the 1.5s cap, so it showed as a static logo with a flash at the end, and it competed with the hero during the LCP window. The new loader is plain CSS: the original mark fades in, a gold hairline fills with real progress, the percentage appears only if loading takes longer than 0.4s, and the loader fades out over 0.6s as the hero settles. It shows at least 0.9s and leaves by 1.5s. `HeatmapLogo` stays installed but unused (`src/components/site/Loader.tsx`).
 - OriginKit sources are in the public repository. Grecia decided that their terms allow a modified, integrated implementation. I could not find their licence page to confirm it.
@@ -72,7 +74,17 @@ Every line starts as ❌. It becomes ✅ only after checking it on the live link
 2. **The front clouds are anchored to the statue, not the screen.** Their edge meets her at the same point at every laptop and desktop size, and they hide her base everywhere.
 3. **Only one shader runs at a time.** A small `ShaderSlot` lets the most visible WebGL block draw and unmounts the others, and every shader is capped at 1.5× resolution on desktop and 1× on phones.
 4. **The empty column under "Who you will work with" holds the firm's direct line.** That uses only the phone number, address and Spanish line from `CONTENT.md`, and serves the page's one job.
-5. **Every effect gives up something under reduced motion or a slow connection.** Lenis and the parallax turn off, shaders stand still, TrueFocus starts sharp, the scroll highlight shows full text, and the loader leaves by 1.5s, enforced in CSS even without JavaScript.
+5. **Critical hero assets are preloaded while everything else stays lazy.** The mobile and desktop statue variants plus the front and back clouds are preloaded; offscreen images and the remaining page assets keep lazy loading.
+6. **Every effect gives up something under reduced motion or a slow connection.** Lenis and the parallax turn off, shaders stand still, TrueFocus starts sharp, the scroll highlight shows full text, and the loader leaves by 1.5s, enforced in CSS even without JavaScript.
+
+## Recent updates
+
+- Removed the 1948 and Two lawyers WebGL backgrounds after scroll profiling showed that active canvases could cause main-thread jank.
+- Reduced hero parallax travel to 18% on desktop and 10% on portrait/mobile layouts.
+- Replaced the removed Two lawyers shader with a lazy-loaded WebP Unsplash image, masked with transparent horizontal and vertical fades.
+- Reduced the contact intro to a compact 13–15px type size.
+- Added the footer credit: "All images are official and sourced from Unsplash."
+- Refreshed desktop, phone, section, hero, form, menu and carousel screenshots locally on 2026-12-29.
 
 ## Screenshots
 

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { firm, lawyers, sentences } from "@/content/site";
 import ScrollTextHighlight from "@/components/originkit/ui/scroll-text-highlight";
-import { HourglassBg, RibbonGlowBg } from "./Shaders";
 
 // Team photo (the firm's current hero image), the two named lawyers, then the
 // two-lawyers sentence and 1948. Ribbon Glow and the Hourglass shader go behind
@@ -51,7 +50,16 @@ export function People() {
       </div>
 
       <div className="ppl__two" data-fx="ribbon-glow">
-        <RibbonGlowBg />
+        <img
+          className="ppl__two-image"
+          src="/sections/two-lawyers-unsplash.webp"
+          alt=""
+          width={1200}
+          height={800}
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+        />
         {/* Scrubbed, by word, dim #4A443A to --bone (brief). */}
         <div className="ppl__two-text wrap">
           <ScrollTextHighlight
@@ -74,7 +82,6 @@ export function People() {
       </div>
 
       <div className="ppl__since" data-fx="hourglass">
-        <HourglassBg />
         <div className="ppl__since-inner wrap">
           <p className="ppl__year" aria-hidden="true">
             1948

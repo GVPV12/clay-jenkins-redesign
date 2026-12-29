@@ -22,8 +22,8 @@ export function BrandLoader() {
 
   useEffect(() => {
     if (window.matchMedia("(max-width: 767px), (max-aspect-ratio: 1/1)").matches) {
-      setGone(true);
-      return;
+      const timer = window.setTimeout(() => setGone(true), 0);
+      return () => window.clearTimeout(timer);
     }
 
     let seen = false;
@@ -32,8 +32,8 @@ export function BrandLoader() {
       sessionStorage.setItem(SEEN, "1");
     } catch {}
     if (seen) {
-      window.setTimeout(() => setGone(true), 0);
-      return;
+      const timer = window.setTimeout(() => setGone(true), 0);
+      return () => window.clearTimeout(timer);
     }
 
     const start = performance.now();

@@ -23,6 +23,25 @@ export default function Home() {
         media="(max-width: 767px)"
         fetchPriority="high"
       />
+      <link
+        rel="preload"
+        as="image"
+        href="/hero/lady-justice-gold.webp"
+        fetchPriority="high"
+        media="(min-width: 768px)"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/hero/clouds-back.webp"
+        fetchPriority="low"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/hero/clouds-front.webp"
+        fetchPriority="low"
+      />
       <a className="sr-only-focusable btn btn-gold skip-link" href="#main">
         Skip to content
       </a>

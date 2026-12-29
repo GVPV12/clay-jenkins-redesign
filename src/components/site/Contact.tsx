@@ -132,7 +132,9 @@ export function Contact() {
                 ))}
               </ul>
             </nav>
-            <p className="ft__copy">{firm.copyright}</p>
+            <p className="ft__copy">
+              {firm.copyright} · {firm.imageCredits}
+            </p>
           </div>
         </footer>
       </div>

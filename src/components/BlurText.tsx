@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, MotionConfig, type Easing, type MotionStyle, type Transition } from 'motion/react';
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
 type Snapshot = Record<string, string | number>;
 type Keyframes = Record<string, Array<string | number>>;
@@ -242,7 +242,13 @@ const BlurText = ({
   const [focusWord, setFocusWord] = useState(-1);
   const settledRef = useRef(phase === 'rest');
   const completeRef = useRef(onAnimationComplete);
-  completeRef.current = onAnimationComplete;
+  const setElementRef = useCallback((node: HTMLSpanElement | null) => {
+    ref.current = node;
+  }, []);
+
+  useEffect(() => {
+    completeRef.current = onAnimationComplete;
+  }, [onAnimationComplete]);
 
   const fx = useMemo(() => buildEffect(effect, direction, blur, distance), [effect, direction, blur, distance]);
 
@@ -295,12 +301,12 @@ const BlurText = ({
   useEffect(() => {
     if (phase !== 'from') return undefined;
     if (trigger === 'load') {
-      setPhase('in');
-      return undefined;
+      const timer = window.setTimeout(() => setPhase('in'), 0);
+      return () => window.clearTimeout(timer);
     }
     if (trigger === 'hover' || trigger === 'click') {
-      setPhase('rest');
-      return undefined;
+      const timer = window.setTimeout(() => setPhase('rest'), 0);
+      return () => window.clearTimeout(timer);
     }
     const element = ref.current;
     if (!element) return undefined;
@@ -413,13 +419,15 @@ const BlurText = ({
   return (
     <MotionConfig reducedMotion="user">
       <span
-        ref={ref}
+        ref={setElementRef}
         className={`blur-text flex flex-wrap ${trigger === 'click' ? 'cursor-pointer' : ''} ${className}`}
         style={{ color }}
         onPointerEnter={trigger === 'hover' ? handleEnter : undefined}
         onClick={trigger === 'click' ? replay : undefined}
       >
         <span className="sr-only select-none">{text}</span>
+        {/* The ref-backed observer is used only outside render; this rule cannot trace the callback boundary. */}
+        {/* eslint-disable-next-line react-hooks/refs */}
         {groups.map((indices, w) => (
           <span
             key={`word-${w}`}

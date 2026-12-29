@@ -24,7 +24,7 @@ export function HeroParallax() {
       (ctx) => {
         const { desktop, reduce } = ctx.conditions as { desktop: boolean; reduce: boolean };
         if (reduce) return;
-        const factor = desktop ? 1 : 0.5;
+        const factor = desktop ? 0.18 : 0.1;
         const tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {

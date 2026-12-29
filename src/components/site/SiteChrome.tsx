@@ -89,7 +89,6 @@ export function SiteChrome() {
       setOpen(false);
       window.setTimeout(() => {
         if (!target) return;
-        // No extra offset: Lenis already honours the section's scroll-margin-top.
         if (window.__lenis) window.__lenis.scrollTo(target);
         else target.scrollIntoView({ behavior: "auto", block: "start" });
         target.setAttribute("tabindex", "-1");

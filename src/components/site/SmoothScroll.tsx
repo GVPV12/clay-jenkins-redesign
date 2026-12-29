@@ -17,7 +17,7 @@ export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // anchors: true. The header offset comes from each section's scroll-margin-top.
+    // Original scroll behavior.
     const lenis = new Lenis({ duration: 1.1, anchors: true });
     window.__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);

@@ -44,9 +44,11 @@ export function Loader() {
   useEffect(() => {
     // Test-only: ?hold-loader keeps it on screen so the halo can be checked.
     if (new URLSearchParams(window.location.search).has("hold-loader")) {
-      setHeld(true);
-      setPct(100);
-      return;
+      const timer = window.setTimeout(() => {
+        setHeld(true);
+        setPct(100);
+      }, 0);
+      return () => window.clearTimeout(timer);
     }
     let seen = false;
     try {
@@ -54,8 +56,8 @@ export function Loader() {
       sessionStorage.setItem(SEEN, "1");
     } catch {}
     if (seen) {
-      setGone(true);
-      return;
+      const timer = window.setTimeout(() => setGone(true), 0);
+      return () => window.clearTimeout(timer);
     }
 
     const start = performance.now();
