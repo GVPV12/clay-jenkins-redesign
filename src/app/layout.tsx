@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
+const siteUrl = "https://clay-jenkins-redesign.netlify.app";
+
 const bodoni = localFont({
   src: "../../node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2",
   variable: "--font-bodoni",
@@ -22,10 +24,41 @@ const instrument = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Clay Jenkins & Associates | Personal injury lawyers in Waxahachie since 1948",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Clay Jenkins & Associates | Personal Injury Lawyers in Waxahachie",
+    template: "%s | Clay Jenkins & Associates",
+  },
   description:
-    "Personal injury lawyers in Waxahachie, Ellis County, since 1948. No win, no fee. Call (972) 938-1234, any time, for a free consultation.",
-  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+    "Clay Jenkins & Associates has represented personal injury clients in Waxahachie and Ellis County since 1948. Call (972) 938-1234 for a free consultation.",
+  applicationName: "Clay Jenkins & Associates",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: siteUrl,
+    siteName: "Clay Jenkins & Associates",
+    title: "Clay Jenkins & Associates | Personal Injury Lawyers in Waxahachie",
+    description:
+      "Personal injury representation in Waxahachie and Ellis County since 1948. Call (972) 938-1234 for a free consultation.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Clay Jenkins & Associates | Personal Injury Lawyers in Waxahachie",
+    description:
+      "Personal injury representation in Waxahachie and Ellis County since 1948. Call (972) 938-1234 for a free consultation.",
+  },
 };
 
 export const viewport: Viewport = {
@@ -34,9 +67,37 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": ["LegalService", "Attorney"],
+    name: "Clay Jenkins & Associates",
+    url: siteUrl,
+    telephone: "+1-972-938-1234",
+    foundingDate: "1948",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "516 W. Main Street",
+      addressLocality: "Waxahachie",
+      addressRegion: "TX",
+      postalCode: "75165",
+      addressCountry: "US",
+    },
+    areaServed: ["Waxahachie", "Ellis County", "Texas"],
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.6",
+      reviewCount: "54",
+      bestRating: "5",
+    },
+  };
+
   return (
     <html lang="en" className={`${bodoni.variable} ${instrument.variable}`} suppressHydrationWarning>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         {/* Loader runs once per session: hide it before first paint on repeat views.
             At the start of <body>, not in <head>: a non-hoistable script in <head>
             makes React hydrate the head node by node, and Netlify injects an HTML
