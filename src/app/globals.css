@@ -1039,9 +1039,14 @@ section[id] {
   margin-top: var(--s5);
   padding-bottom: var(--s5);
   border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 .res__figure {
   margin: 0;
+  align-self: center;
   font-family: var(--font-bodoni), Georgia, serif;
   font-weight: 500;
   font-variation-settings: "opsz" 30;
@@ -1051,10 +1056,12 @@ section[id] {
   letter-spacing: -0.01em;
   white-space: nowrap;
   color: var(--bone);
+  width: max-content;
+  max-width: 100%;
 }
 @media (min-width: 900px) {
   .res__figure {
-    font-size: min(17.4vw, 300px);
+    font-size: min(17.4vw, 252px);
   }
 }
 .res__top-meta {
@@ -1141,8 +1148,9 @@ section[id] {
     padding: var(--s8) 0 var(--s7);
   }
   .res__top {
-    display: grid;
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
   .res__top-meta {
     gap: var(--s2);
