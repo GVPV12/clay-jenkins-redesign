@@ -18,7 +18,7 @@ export default function Home() {
       <link
         rel="preload"
         as="image"
-        href="/hero/lady-justice-mobile-384.avif"
+        href="/hero/lady-justice-mobile-320.avif"
         type="image/avif"
         media="(max-width: 767px)"
         fetchPriority="high"
