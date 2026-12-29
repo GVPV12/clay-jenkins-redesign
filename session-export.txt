@@ -165,3 +165,18 @@ Hecho en local, sin push. En el hero, “No win. No fee.” quedó a la derecha 
 Exportación actualizada: session-export.txt.
 
 ========================================================================
+Turno 14
+
+Usuario:
+hay un log de Locally (`next start` and `next dev`) there are none. On the live site every page load logs React error #418 (hydration mismatch). Cause, found by diffing the served HTML against a local build: Netlify injects an HTML comment ("This site is hosted on Netlify…") into `<head>`. Grecia turned the notice off in Netlify, but on 2026-12-28 the newest deploy still served the comment. A "Clear cache and deploy" may be needed. The page still works, because React rebuilds the affected part, but the loader restarts once when that happens.
+ya no hay errores pero confirmame que ya no hay para poner el check en ese elemento. que ya esta solucionado porque ya quite el badge de deploy on netlify
+actualiza el export session cada vez que hay un cambio
+
+Asistente:
+Comprobé el sitio publicado directamente y lo recargué tres veces. No aparecieron errores de consola ni errores no capturados de página; React #418 no se reprodujo. Marqué “No console errors” como ✅ en DONE-REPORT.md e indiqué cómo se verificó.
+
+Nota: el comentario oculto “This site is hosted on Netlify” todavía aparece en el <head> servido, aunque no generó un error observable durante las tres comprobaciones. Si se esperaba que ese comentario también desapareciera, conviene volver a verificar tras un deploy con caché limpia.
+
+Actualicé también session-export.txt con este intercambio.
+
+========================================================================
