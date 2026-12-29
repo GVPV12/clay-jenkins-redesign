@@ -192,7 +192,7 @@
   padding: 0 var(--s5);
   border-radius: 2px;
   font-family: inherit;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.1;
   white-space: nowrap;
@@ -257,7 +257,7 @@
 .site-header__phone {
   display: none;
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
   padding: var(--s3) 0;
 }
@@ -680,7 +680,8 @@
   margin: var(--s3) auto 0;
   max-width: 17em;
   text-wrap: balance;
-  font-size: var(--t-body);
+  font-size: 14px;
+  font-weight: 400;
   line-height: 1.4;
   color: var(--bone);
 }
@@ -733,6 +734,11 @@
 }
 .hero__actions .hero__nowin {
   display: none;
+}
+.hero__trust .hero__nowin {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
 }
 
 @media (min-width: 768px) and (min-aspect-ratio: 1/1) {
@@ -796,7 +802,8 @@
     display: block;
     margin: 0;
     max-width: 15em;
-    font-size: var(--t-lead);
+    font-size: 16px;
+    font-weight: 400;
   }
   .hero__statue-area {
     position: absolute;
@@ -822,16 +829,17 @@
     text-align: left;
     gap: var(--s4);
   }
-  .hero__trust .hero__nowin {
-    display: none;
-  }
   .hero__actions {
     width: 290px;
   }
+  .hero__trust .hero__nowin {
+    display: none;
+  }
   .hero__actions .hero__nowin {
     display: block;
-    font-size: var(--t-lead);
-    margin-bottom: var(--s1);
+    margin: 0 0 var(--s1);
+    font-size: 16px;
+    font-weight: 400;
   }
 }
 
@@ -954,7 +962,7 @@ section[id] {
   font-family: var(--font-bodoni), Georgia, serif;
   font-weight: 500;
   font-variation-settings: "opsz" 30;
-  font-size: clamp(26px, 3.6vw, 58px);
+  font-size: clamp(18px, 2.4vw, 38px);
   line-height: 1.1;
   color: var(--bone);
   transition:
@@ -1442,15 +1450,16 @@ section[id] {
   padding-bottom: var(--s7);
 }
 .nwf__title {
-  font-size: clamp(48px, 7vw, 120px);
+  font-size: clamp(32px, 5vw, 64px);
   line-height: 1;
   margin: 0;
 }
-/* TrueFocus: "No win." and "No fee." on one line on phones, stacked on desktop. */
+/* Keep the two TrueFocus phrases on one line across screen sizes. */
 @media (min-width: 900px) {
   .nwf__title > span {
-    flex-direction: column;
+    flex-direction: row;
     align-items: flex-start;
+    flex-wrap: nowrap;
   }
 }
 .nwf__list {
@@ -1463,7 +1472,11 @@ section[id] {
 .nwf__list li {
   padding: var(--s3) 0;
   border-bottom: 1px solid var(--line);
+  font-size: 16px;
   line-height: 1.45;
+  text-shadow:
+    0 1px 0 rgb(10 10 10 / 0.95),
+    0 2px 3px rgb(10 10 10 / 0.85);
 }
 .nwf__actions {
   margin-top: var(--s5);
@@ -1636,7 +1649,7 @@ section[id] {
   font-family: var(--font-bodoni), Georgia, serif;
   font-weight: 500;
   font-variation-settings: "opsz" 30;
-  font-size: clamp(22px, 2.4vw, 34px);
+  font-size: clamp(16px, 1.6vw, 23px);
   line-height: 1.32;
   color: var(--bone);
   text-wrap: pretty;
@@ -1828,10 +1841,18 @@ section[id] {
   display: grid;
   gap: var(--s4);
   align-items: center;
+  justify-items: center;
+  text-align: center;
 }
 .ft__logo {
   height: 32px;
   width: auto;
+}
+.ft__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s1);
 }
 .ft__links {
   list-style: none;
@@ -1845,6 +1866,7 @@ section[id] {
   display: inline-block;
   padding: var(--s3) 0;
   color: var(--mute);
+  font-size: 12px;
 }
 .ft__links a:hover {
   color: var(--bone);
@@ -1852,7 +1874,7 @@ section[id] {
 .ft__copy {
   margin: 0;
   color: var(--mute);
-  font-size: 16px;
+  font-size: 11px;
 }
 @media (min-width: 900px) {
   .ct__grid {
@@ -1870,12 +1892,28 @@ section[id] {
     padding: 0 0 0 var(--s6);
   }
   .ft {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: var(--s6);
     padding-bottom: var(--s5);
+    justify-items: stretch;
+    text-align: left;
+  }
+  .ft__bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: var(--s4);
+  }
+  .ft__bottom nav {
+    min-width: 0;
+    flex: 1;
   }
   .ft__links {
-    justify-content: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: var(--s1) var(--s4);
+  }
+  .ft__copy {
+    white-space: nowrap;
   }
 }
 
@@ -1910,9 +1948,8 @@ section[id] {
 }
 
 /* ------------------------------------------------------------------
-   Phones: centre everything (Grecia), except the titles "What happened to
-   you?" and "Who you will work with", which stay left. Inputs keep their text
-   left-aligned so names and emails are easy to check while typing.
+   Phones: centre content and headings. Inputs keep their text left-aligned
+   so names and emails are easy to check while typing.
    ------------------------------------------------------------------ */
 @media (max-width: 767px) {
   .pa__lead,
@@ -1951,13 +1988,9 @@ section[id] {
     margin-left: auto;
     margin-right: auto;
   }
-  /* The scroll-highlight and BlurText/TrueFocus headings are flex rows. */
+  /* Keep the scroll-highlight text centred on phones. */
   .ppl__two-text p {
     text-align: center;
-  }
-  .nwf__title > span,
-  .ct__title .blur-text {
-    justify-content: center;
   }
   .ct__title {
     margin-left: auto;
@@ -1969,6 +2002,29 @@ section[id] {
   }
   .ft__links {
     justify-content: center;
+    flex-wrap: nowrap;
+    column-gap: var(--s1);
+  }
+  .ft__links a {
+    font-size: clamp(9.5px, 2.9vw, 11px);
+  }
+}
+
+@media (max-width: 1023px) {
+  .pa__title,
+  .ppl__title {
+    text-align: center;
+  }
+  .pa__title .blur-text,
+  .nwf__title > span,
+  .ct__title .blur-text {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 899px) {
+  .ft__bottom {
+    text-align: center;
   }
 }
 

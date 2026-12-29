@@ -122,16 +122,18 @@ export function Contact() {
 
         <footer className="ft">
           <img className="ft__logo" src="/firm/logo.webp" alt={firm.name} width={290} height={59} loading="lazy" />
-          <nav aria-label="Footer">
-            <ul className="ft__links">
-              {nav.map((n) => (
-                <li key={n.href}>
-                  <a href={n.href}>{n.label}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <p className="ft__copy">{firm.copyright}</p>
+          <div className="ft__bottom">
+            <nav aria-label="Footer">
+              <ul className="ft__links">
+                {nav.map((n) => (
+                  <li key={n.href}>
+                    <a href={n.href}>{n.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <p className="ft__copy">{firm.copyright}</p>
+          </div>
         </footer>
       </div>
     </section>

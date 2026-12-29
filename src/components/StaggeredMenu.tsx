@@ -607,6 +607,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 .sm-scope .sm-panel-list[data-numbering] { counter-reset: smItem; }
 .sm-scope .sm-panel-list[data-numbering] .sm-panel-item::after { counter-increment: smItem; content: counter(smItem, decimal-leading-zero); position: absolute; top: 0.1em; right: 3.2em; font-size: 18px; font-weight: 400; color: var(--sm-accent, #ECAC0A); letter-spacing: 0; pointer-events: none; user-select: none; opacity: var(--sm-num-opacity, 0); }
 .sm-scope .sm-footer { padding-top: 32px; display: grid; gap: 12px; }
+@media (max-width: 767px) { .sm-scope .sm-panel-list { gap: 12px; border-top: 0; } .sm-scope .sm-panel-itemWrap { border-bottom: 0; } }
 @media (max-width: 1024px) { .sm-scope .staggered-menu-panel { width: 100%; left: 0; right: 0; border-left: 0; } .sm-scope .sm-prelayers { width: 100%; } }
       `}</style>
     </div>
