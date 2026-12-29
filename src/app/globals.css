@@ -1060,6 +1060,8 @@ section[id] {
 .res__top-meta {
   margin-top: var(--s4);
   max-width: 36em;
+  width: 100%;
+  text-align: center;
 }
 .res__type,
 .res__row-type {
@@ -1135,10 +1137,9 @@ section[id] {
     grid-template-columns: 1fr;
   }
   .res__top-meta {
-    display: flex;
-    justify-content: center;
-    align-items: baseline;
-    gap: var(--s4);
+    display: grid;
+    justify-items: center;
+    gap: var(--s2);
     max-width: 44em;
   }
   .res__top-meta .res__desc {
