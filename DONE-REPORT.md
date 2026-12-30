@@ -60,13 +60,6 @@ The first performance-only Lighthouse run returned performance 97. The complete 
 - Lucide icons as decoration, emoji: none. The star before the rating is a text glyph, as in the reference.
 - Fade-up on every element, lifting cards, endless marquees, bouncing arrows: none.
 
-## Not finished, and what I would do next
-
-- Clear the Netlify-injected comment (redeploy with cache cleared) and re-check the console on the live link.
-- Run a final Lighthouse check against the deployed live URL after the next deploy, then archive it beside the local report.
-- The two-lawyers sentence starts at the brief's dim `#4A443A`, which fails contrast until scrolling lights each word. If JavaScript never loads, it stays dim.
-- The HeatmapLogo loader was replaced (Grecia's rule: remove it if it is heavy; it measured 21 KB gzipped plus WebGL). Its WebGL effect did not have time to draw within the 1.5s cap, so it showed as a static logo with a flash at the end, and it competed with the hero during the LCP window. The new loader is plain CSS: the original mark fades in, a gold hairline fills with real progress, the percentage appears only if loading takes longer than 0.4s, and the loader fades out over 0.6s as the hero settles. It shows at least 0.9s and leaves by 1.5s. `HeatmapLogo` stays installed but unused (`src/components/site/Loader.tsx`).
-
 ## Five design decisions and why
 
 1. **The heading and the statue move as one.** Each parallax layer moves a share of its own height, and the statue is at least 2.4 times the heading's height. Because of that, she always travels at least as far as the text and can never slide over a letter at any scroll position.
