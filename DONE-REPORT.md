@@ -84,6 +84,10 @@ The first performance-only Lighthouse run returned performance 97. The complete 
 - Reduced the contact intro to a compact 13–15px type size.
 - Added the footer credit: "All images are official and sourced from Unsplash."
 - Refreshed desktop, phone, section, hero, form, menu and carousel screenshots locally on 2026-12-29.
+- Rechecked the optimized mobile hero locally on 2026-12-30. The mobile image now selects a 576px AVIF at a 390px viewport with DPR 2, instead of the 288px AVIF that was visibly soft. Desktop remains on its existing image and layout.
+- Final local production recheck: `pnpm build` passed; hero and full-page Playwright sets had no console errors.
+- Final local mobile Lighthouse: performance **96**, accessibility **100**, best practices **100**, SEO **100**, LCP **1.67s**, CLS **0.000**. Report: `proof/lighthouse-mobile-local-20261230-final.json`.
+- Final local desktop Lighthouse: performance **63**, accessibility **100**, best practices **100**, SEO **100**, LCP **1.68s**, CLS **0.006**. Report: `proof/lighthouse-desktop-local-20261230-final.json`.
 
 ## Screenshots
 
