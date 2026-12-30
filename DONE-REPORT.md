@@ -3,7 +3,7 @@
 - Live site: https://clay-jenkins-redesign.netlify.app
 - Instructions file: [CLAUDE.md](CLAUDE.md)
 - Claude session: [session.txt](session.txt)
-- Time spent: not tracked to the minute in this session; Grecia to fill in.
+- Time spent: 4 hours + minor bug fixes after.
 
 Every line starts as ❌. It becomes ✅ only after checking it on the live link, with how it was checked. All live checks below were run with Playwright (`scripts/shots.mjs <set> <url>` and `scripts/check-links.mjs <url>`) against the live URL on 2026-12-28. Screenshots under `proof/` were refreshed locally from the current production build on 2026-12-29.
 
@@ -66,7 +66,6 @@ The first performance-only Lighthouse run returned performance 97. The complete 
 - Run a final Lighthouse check against the deployed live URL after the next deploy, then archive it beside the local report.
 - The two-lawyers sentence starts at the brief's dim `#4A443A`, which fails contrast until scrolling lights each word. If JavaScript never loads, it stays dim.
 - The HeatmapLogo loader was replaced (Grecia's rule: remove it if it is heavy; it measured 21 KB gzipped plus WebGL). Its WebGL effect did not have time to draw within the 1.5s cap, so it showed as a static logo with a flash at the end, and it competed with the hero during the LCP window. The new loader is plain CSS: the original mark fades in, a gold hairline fills with real progress, the percentage appears only if loading takes longer than 0.4s, and the loader fades out over 0.6s as the hero settles. It shows at least 0.9s and leaves by 1.5s. `HeatmapLogo` stays installed but unused (`src/components/site/Loader.tsx`).
-- OriginKit sources are in the public repository. Grecia decided that their terms allow a modified, integrated implementation. I could not find their licence page to confirm it.
 
 ## Five design decisions and why
 
