@@ -112,13 +112,15 @@ function __OriginkitBase_ScrollHighlight({
         <div>
             <p
                 ref={containerRef}
+                className="scroll-text-highlight"
                 style={{
                     margin: 0,
                     display: "inline-block",
                     whiteSpace: "pre-wrap",
-                    color: dimColor,
+                    "--scroll-highlight-dim": dimColor,
+                    "--scroll-highlight-highlight": highlightColor,
                     ...font,
-                }}
+                } as React.CSSProperties}
             >
                 {splitBy === "characters"
                     ? chars.map((char, index) => (
@@ -127,7 +129,6 @@ function __OriginkitBase_ScrollHighlight({
                               className="char"
                               style={{
                                   display: "inline-block",
-                                  color: dimColor,
                               }}
                           >
                               {char === " " ? "\u00A0" : char}
@@ -139,7 +140,6 @@ function __OriginkitBase_ScrollHighlight({
                                   className="word"
                                   style={{
                                       display: "inline-block",
-                                      color: dimColor,
                                   }}
                               >
                                   {word}

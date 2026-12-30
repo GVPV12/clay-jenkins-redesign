@@ -105,12 +105,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(sessionStorage.getItem('cj-loader-seen')==='1')document.documentElement.classList.add('no-loader')}catch(e){}",
+              "document.documentElement.classList.add('cj-js');try{if(sessionStorage.getItem('cj-loader-seen')==='1')document.documentElement.classList.add('no-loader')}catch(e){}",
           }}
         />
-        <noscript>
-          <style>{".ppl__two-text .word{color:#F4EFE6!important}"}</style>
-        </noscript>
         {children}
       </body>
     </html>

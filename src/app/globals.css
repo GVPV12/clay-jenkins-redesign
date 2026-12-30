@@ -1404,6 +1404,14 @@ section[id] {
   position: relative;
   z-index: 2;
 }
+html.cj-js .scroll-text-highlight .char,
+html.cj-js .scroll-text-highlight .word {
+  color: var(--scroll-highlight-dim);
+}
+html:not(.cj-js) .scroll-text-highlight .char,
+html:not(.cj-js) .scroll-text-highlight .word {
+  color: var(--scroll-highlight-highlight);
+}
 .ppl__two,
 .ppl__since {
   overflow: hidden;
