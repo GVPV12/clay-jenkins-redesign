@@ -629,6 +629,12 @@
   -webkit-mask-image: linear-gradient(to bottom, transparent 2%, rgb(0 0 0 / 0.25) 14%, rgb(0 0 0 / 0.8) 30%, #000 44%);
   mask-image: linear-gradient(to bottom, transparent 2%, rgb(0 0 0 / 0.25) 14%, rgb(0 0 0 / 0.8) 30%, #000 44%);
 }
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .hero__clouds-front {
+    width: 150vw;
+    margin-left: -75vw;
+  }
+}
 .hero__clouds-back img,
 .hero__clouds-front img {
   display: block;
@@ -705,6 +711,19 @@
   width: auto;
   pointer-events: none;
   user-select: none;
+}
+
+@media (max-width: 767px) {
+  .hero__title {
+    line-height: 1.25;
+  }
+  .hero__statue {
+    top: calc(var(--s2) * 2);
+    height: auto;
+    width: 62vw;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgb(0 0 0 / 0.9) 72%, rgb(0 0 0 / 0.55) 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgb(0 0 0 / 0.9) 72%, rgb(0 0 0 / 0.55) 82%, transparent 100%);
+  }
 }
 
 .hero__foot {
@@ -2013,6 +2032,9 @@ html:not(.cj-js) .scroll-text-highlight .word {
    so names and emails are easy to check while typing.
    ------------------------------------------------------------------ */
 @media (max-width: 767px) {
+  .ct__inner {
+    padding-top: clamp(120px, 22svh, 200px);
+  }
   .pa__lead,
   .ppl__lawyer-link,
   .ppl__reach,
